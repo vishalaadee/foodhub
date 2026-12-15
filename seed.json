@@ -1,0 +1,1554 @@
+[
+ {
+  "id": "pbm-dhaba",
+  "dish": "Paneer Butter Masala",
+  "title": "Dhaba-style with cashew gravy",
+  "aka": [
+   "paneer makhani",
+   "butter paneer"
+  ],
+  "cat": "Main course",
+  "diet": "veg",
+  "mins": 40,
+  "level": "Medium",
+  "serves": 4,
+  "cost": 300,
+  "kitchen": "Sharma Ji Ki Rasoi",
+  "city": "Delhi",
+  "base": {
+   "likes": 214,
+   "made": 37,
+   "stars": 4.7
+  },
+  "ing": [
+   {
+    "q": 250,
+    "u": "g",
+    "n": "paneer, cubed"
+   },
+   {
+    "q": 4,
+    "u": "",
+    "n": "tomatoes, medium"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "onion, medium"
+   },
+   {
+    "q": 12,
+    "u": "",
+    "n": "cashews"
+   },
+   {
+    "q": 3,
+    "u": "tbsp",
+    "n": "butter"
+   },
+   {
+    "q": 3,
+    "u": "tbsp",
+    "n": "fresh cream"
+   },
+   {
+    "q": 1,
+    "u": "tbsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 1.5,
+    "u": "tsp",
+    "n": "kashmiri red chilli powder"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "garam masala"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "kasuri methi"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Roughly chop the tomatoes and onion. Soak the cashews in hot water for 15 minutes.",
+   "Heat 1 tbsp butter in a kadhai. Sauté the onion for 3 minutes, then add the tomatoes and cashews. Cover and cook for 8 minutes until the tomatoes turn soft.",
+   "Cool slightly and blend to a smooth purée. Strain it for a silky, restaurant-like gravy.",
+   "Heat the remaining butter, add the ginger-garlic paste and sauté for 1 minute. Add the kashmiri chilli powder and immediately pour in the purée.",
+   "Simmer for 10 minutes, stirring often, until butter starts to separate at the edges. Add salt, sugar and garam masala.",
+   "Add a splash of water for the consistency you like, then the paneer. Simmer for 2 minutes only; longer makes paneer rubbery.",
+   "Crush the kasuri methi between your palms over the pan, stir in the cream and switch off the flame."
+  ],
+  "tip": "Soak the paneer cubes in hot salted water for 10 minutes before adding them. Dhaba wale yahi karte hain, and the paneer stays soft.",
+  "sell": {
+   "price": 240,
+   "per": "plate · serves 2",
+   "area": "Lajpat Nagar, Delhi",
+   "note": "Order before 5 pm for dinner"
+  },
+  "kit": {
+   "price": 129,
+   "has": "Ground masala mix, cashews and kasuri methi for 4 servings"
+  },
+  "at": 1793685600000,
+  "sample": true
+ },
+ {
+  "id": "pbm-jain",
+  "dish": "Paneer Butter Masala",
+  "title": "No onion, no garlic (Jain-friendly)",
+  "aka": [
+   "paneer makhani",
+   "jain paneer",
+   "satvik"
+  ],
+  "cat": "Main course",
+  "diet": "veg",
+  "mins": 30,
+  "level": "Easy",
+  "serves": 3,
+  "cost": 230,
+  "kitchen": "Saatvik Rasoi",
+  "city": "Jaipur",
+  "base": {
+   "likes": 158,
+   "made": 22,
+   "stars": 4.5
+  },
+  "ing": [
+   {
+    "q": 200,
+    "u": "g",
+    "n": "paneer, cubed"
+   },
+   {
+    "q": 3,
+    "u": "",
+    "n": "tomatoes, ripe"
+   },
+   {
+    "q": 10,
+    "u": "",
+    "n": "cashews"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "butter"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "fresh cream"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "cumin seeds"
+   },
+   {
+    "q": 1,
+    "u": "pinch",
+    "n": "hing"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "dry ginger powder (saunth)"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "kashmiri red chilli powder"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "garam masala"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "kasuri methi"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Soak the cashews in hot water for 15 minutes. Blanch the tomatoes in boiling water for 3 minutes, peel, and blend with the cashews to a smooth paste.",
+   "Heat the butter, add cumin seeds and a pinch of hing. Add the dry ginger powder and chilli powder and stir for 10 seconds.",
+   "Add the tomato-cashew paste. Cook on a medium flame for 8–10 minutes until it thickens and leaves the sides of the pan.",
+   "Add salt, sugar, garam masala and half a cup of water. Simmer for 3 minutes.",
+   "Add the paneer and crushed kasuri methi and simmer for 2 minutes. Finish with the cream."
+  ],
+  "tip": "No onion, garlic or fresh ginger here. Hing and saunth give the depth you would otherwise miss.",
+  "sell": null,
+  "kit": null,
+  "at": 1793930400000,
+  "sample": true
+ },
+ {
+  "id": "pbm-cooker",
+  "dish": "Paneer Butter Masala",
+  "title": "20-minute pressure cooker version",
+  "aka": [
+   "paneer makhani",
+   "butter paneer",
+   "quick paneer"
+  ],
+  "cat": "Main course",
+  "diet": "veg",
+  "mins": 20,
+  "level": "Easy",
+  "serves": 2,
+  "cost": 180,
+  "kitchen": "Hostel Cooking 101",
+  "city": "Pune",
+  "base": {
+   "likes": 301,
+   "made": 64,
+   "stars": 4.4
+  },
+  "ing": [
+   {
+    "q": 200,
+    "u": "g",
+    "n": "paneer, cubed"
+   },
+   {
+    "q": 3,
+    "u": "",
+    "n": "tomatoes, chopped"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "onion, chopped"
+   },
+   {
+    "q": 8,
+    "u": "",
+    "n": "cashews"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "butter"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "kashmiri red chilli powder"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "garam masala"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "kasuri methi"
+   },
+   {
+    "q": 3,
+    "u": "tbsp",
+    "n": "milk"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Put the tomatoes, onion, cashews, ginger-garlic paste, chilli powder and half a cup of water in a pressure cooker. Cook for 2 whistles.",
+   "Let the pressure release on its own, then blend everything to a smooth paste.",
+   "Heat the butter in a pan, pour in the paste and cook for 5 minutes.",
+   "Add salt, sugar, garam masala and the paneer. Cook for 2 minutes.",
+   "Switch off the flame, then stir in the milk and crushed kasuri methi."
+  ],
+  "tip": "No cream in the hostel fridge? Full-fat milk works. Add it off the flame so it doesn't split.",
+  "sell": null,
+  "kit": null,
+  "at": 1794261600000,
+  "sample": true
+ },
+ {
+  "id": "chai-tapri",
+  "dish": "Masala Chai",
+  "title": "Adrak-elaichi tapri chai",
+  "aka": [
+   "tea",
+   "cutting chai",
+   "adrak chai",
+   "ginger tea"
+  ],
+  "cat": "Drinks",
+  "diet": "veg",
+  "mins": 8,
+  "level": "Easy",
+  "serves": 2,
+  "cost": 25,
+  "kitchen": "Mumbai Tapri",
+  "city": "Mumbai",
+  "base": {
+   "likes": 189,
+   "made": 96,
+   "stars": 4.6
+  },
+  "ing": [
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "water"
+   },
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "milk"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "tea leaves (CTC)"
+   },
+   {
+    "q": 1,
+    "u": "inch",
+    "n": "ginger, crushed"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green cardamom, crushed"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "sugar"
+   }
+  ],
+  "steps": [
+   "Boil the water with the crushed ginger and cardamom for 2 minutes.",
+   "Add the tea leaves and boil for 1 minute until the colour deepens.",
+   "Pour in the milk and sugar. Bring to a boil, lower the flame and let it rise twice, about 3 minutes.",
+   "Strain into cups and serve hot."
+  ],
+  "tip": "Ginger goes into the water, never straight into hot milk. Add it late and the milk can curdle.",
+  "sell": {
+   "price": 20,
+   "per": "cutting chai",
+   "area": "Dadar West, Mumbai",
+   "note": "7–11 am"
+  },
+  "kit": null,
+  "at": 1793768400000,
+  "sample": true
+ },
+ {
+  "id": "chai-masala",
+  "dish": "Masala Chai",
+  "title": "With homemade chai masala",
+  "aka": [
+   "tea",
+   "chai masala",
+   "spiced tea"
+  ],
+  "cat": "Drinks",
+  "diet": "veg",
+  "mins": 10,
+  "level": "Easy",
+  "serves": 2,
+  "cost": 30,
+  "kitchen": "Indori Zaika",
+  "city": "Indore",
+  "base": {
+   "likes": 132,
+   "made": 41,
+   "stars": 4.8
+  },
+  "ing": [
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "water"
+   },
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "milk"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "tea leaves"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "chai masala (see step 1)"
+   }
+  ],
+  "steps": [
+   "Make the chai masala once: dry-roast 2 tbsp green cardamom, 1 tsp cloves, 1 tsp black pepper and 2 small cinnamon sticks for 2 minutes. Cool, grind with 2 tbsp dry ginger powder and store in an airtight jar.",
+   "Boil the water with the tea leaves for 1 minute.",
+   "Add the milk, sugar and half a teaspoon of chai masala. Simmer for 3–4 minutes until it turns a deep caramel colour.",
+   "Strain and serve."
+  ],
+  "tip": "The masala keeps for 2 months in a dry jar. A pinch also lifts kheer and cookie dough.",
+  "sell": null,
+  "kit": {
+   "price": 99,
+   "has": "50 g jar of our house chai masala"
+  },
+  "at": 1794099600000,
+  "sample": true
+ },
+ {
+  "id": "biryani-dum",
+  "dish": "Chicken Biryani",
+  "title": "Hyderabadi kacchi dum",
+  "aka": [
+   "biriyani",
+   "dum biryani",
+   "hyderabadi biryani"
+  ],
+  "cat": "Rice & biryani",
+  "diet": "nonveg",
+  "mins": 120,
+  "level": "Hard",
+  "serves": 5,
+  "cost": 750,
+  "kitchen": "Dum Ki Handi",
+  "city": "Hyderabad",
+  "base": {
+   "likes": 276,
+   "made": 31,
+   "stars": 4.9
+  },
+  "ing": [
+   {
+    "q": 750,
+    "u": "g",
+    "n": "chicken, bone-in curry cut"
+   },
+   {
+    "q": 500,
+    "u": "g",
+    "n": "basmati rice"
+   },
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "thick curd"
+   },
+   {
+    "q": 3,
+    "u": "",
+    "n": "onions, thinly sliced"
+   },
+   {
+    "q": 0.5,
+    "u": "cup",
+    "n": "oil"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "red chilli powder"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "biryani masala"
+   },
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "mint leaves"
+   },
+   {
+    "q": 0.5,
+    "u": "cup",
+    "n": "coriander leaves"
+   },
+   {
+    "q": 4,
+    "u": "",
+    "n": "green chillies, slit"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "lemon"
+   },
+   {
+    "q": 4,
+    "u": "tbsp",
+    "n": "ghee"
+   },
+   {
+    "q": 1,
+    "u": "tbsp",
+    "n": "whole spices (bay leaf, cardamom, cloves, cinnamon, shahi jeera)"
+   },
+   {
+    "q": 1,
+    "u": "pinch",
+    "n": "saffron, in 3 tbsp warm milk"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Wash the rice and soak it for 30 minutes.",
+   "Fry the sliced onions in the oil until deep golden (birista). Drain and keep the oil.",
+   "Marinate the chicken with curd, ginger-garlic paste, chilli powder, turmeric, biryani masala, salt, lemon juice, half the birista, half the mint and coriander, the green chillies and 2 tbsp of the onion oil. Rest for at least 2 hours, ideally overnight in the fridge.",
+   "Spread the marinated chicken evenly in a heavy-bottomed handi.",
+   "Boil plenty of water with the whole spices and 1 tbsp salt. Cook the rice until 70% done, about 5 minutes, and drain.",
+   "Layer the rice over the raw chicken. Top with the remaining birista, mint, coriander, ghee and the saffron milk.",
+   "Seal the lid with dough. Cook on a high flame for 5 minutes, then on the lowest flame over a tawa for 40 minutes.",
+   "Rest for 10 minutes before opening. Mix gently from the side and serve with mirchi ka salan or raita."
+  ],
+  "tip": "The 70% rice is the whole game. Press a grain: it should break into 2–3 pieces, not mash.",
+  "sell": {
+   "price": 380,
+   "per": "half handi · serves 2",
+   "area": "Tolichowki, Hyderabad",
+   "note": "Sundays only. Pre-order by Saturday 8 pm"
+  },
+  "kit": null,
+  "at": 1793826000000,
+  "sample": true
+ },
+ {
+  "id": "biryani-cooker",
+  "dish": "Chicken Biryani",
+  "title": "One-pot pressure cooker biryani",
+  "aka": [
+   "biriyani",
+   "cooker biryani",
+   "quick biryani"
+  ],
+  "cat": "Rice & biryani",
+  "diet": "nonveg",
+  "mins": 45,
+  "level": "Easy",
+  "serves": 3,
+  "cost": 350,
+  "kitchen": "Hostel Cooking 101",
+  "city": "Pune",
+  "base": {
+   "likes": 247,
+   "made": 88,
+   "stars": 4.3
+  },
+  "ing": [
+   {
+    "q": 500,
+    "u": "g",
+    "n": "chicken, curry cut"
+   },
+   {
+    "q": 1.5,
+    "u": "cup",
+    "n": "basmati rice, soaked 20 min"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "onions, sliced"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "tomato, chopped"
+   },
+   {
+    "q": 0.5,
+    "u": "cup",
+    "n": "curd"
+   },
+   {
+    "q": 1,
+    "u": "tbsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "biryani masala"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "red chilli powder"
+   },
+   {
+    "q": 0.25,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 0.5,
+    "u": "cup",
+    "n": "mint leaves"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green chillies, slit"
+   },
+   {
+    "q": 3,
+    "u": "tbsp",
+    "n": "oil"
+   },
+   {
+    "q": 1,
+    "u": "tbsp",
+    "n": "ghee"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "whole spices (bay leaf, cardamom, cloves)"
+   },
+   {
+    "q": 2,
+    "u": "cup",
+    "n": "water"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Heat the oil and ghee in the cooker. Add the whole spices, then the onions, and fry until golden, about 8 minutes.",
+   "Add the ginger-garlic paste and green chillies and sauté for 1 minute. Add the tomato and cook until soft.",
+   "Add the chicken, chilli powder, turmeric, biryani masala and salt. Fry on a high flame for 5 minutes until the chicken turns white.",
+   "Stir in the curd and mint and cook for 5 minutes.",
+   "Add the drained rice and 2 cups of water. Taste the water: it should be slightly salty.",
+   "Close the lid and cook for 1 whistle on a medium flame, then switch off. Let the pressure drop on its own for 10 minutes before opening.",
+   "Fluff gently with a fork and serve with raita."
+  ],
+  "tip": "Don't open the cooker early. Those last 10 minutes of steam are what finish the rice.",
+  "sell": null,
+  "kit": null,
+  "at": 1794456000000,
+  "sample": true
+ },
+ {
+  "id": "poha-indori",
+  "dish": "Poha",
+  "title": "Indori poha with jeeravan",
+  "aka": [
+   "pohe",
+   "indori poha",
+   "chivda"
+  ],
+  "cat": "Breakfast",
+  "diet": "veg",
+  "mins": 15,
+  "level": "Easy",
+  "serves": 2,
+  "cost": 40,
+  "kitchen": "Indori Zaika",
+  "city": "Indore",
+  "base": {
+   "likes": 165,
+   "made": 72,
+   "stars": 4.6
+  },
+  "ing": [
+   {
+    "q": 2,
+    "u": "cup",
+    "n": "thick poha"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "onion, finely chopped"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green chillies, chopped"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "mustard seeds"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "fennel seeds (saunf)"
+   },
+   {
+    "q": 8,
+    "u": "",
+    "n": "curry leaves"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": 0.5,
+    "u": "",
+    "n": "lemon"
+   },
+   {
+    "q": 1.5,
+    "u": "tbsp",
+    "n": "oil"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "jeeravan masala"
+   },
+   {
+    "q": 0.25,
+    "u": "cup",
+    "n": "ratlami sev"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "pomegranate seeds"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "coriander leaves"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Rinse the poha in a strainer under running water for 10 seconds. Mix in salt, sugar and turmeric and let it rest for 5 minutes.",
+   "Heat the oil and add the mustard and fennel seeds. When they crackle, add the curry leaves, green chillies and half the onion.",
+   "Add the poha and mix gently. Cover and cook on a low flame for 3 minutes so it steams.",
+   "Squeeze over the lemon juice and mix.",
+   "Serve topped with jeeravan, sev, the remaining raw onion, pomegranate and coriander."
+  ],
+  "tip": "Jeeravan is the Indori secret. No jeeravan? Mix chaat masala with a pinch of roasted cumin powder.",
+  "sell": {
+   "price": 40,
+   "per": "plate",
+   "area": "Vijay Nagar, Indore",
+   "note": "7–10 am"
+  },
+  "kit": {
+   "price": 69,
+   "has": "100 g jeeravan masala"
+  },
+  "at": 1794009600000,
+  "sample": true
+ },
+ {
+  "id": "poha-kanda",
+  "dish": "Poha",
+  "title": "Maharashtrian kanda poha",
+  "aka": [
+   "pohe",
+   "kanda pohe",
+   "batata poha"
+  ],
+  "cat": "Breakfast",
+  "diet": "veg",
+  "mins": 20,
+  "level": "Easy",
+  "serves": 2,
+  "cost": 35,
+  "kitchen": "Mumbai Tapri",
+  "city": "Mumbai",
+  "base": {
+   "likes": 98,
+   "made": 45,
+   "stars": 4.5
+  },
+  "ing": [
+   {
+    "q": 1.5,
+    "u": "cup",
+    "n": "thick poha"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "onions, chopped"
+   },
+   {
+    "q": 3,
+    "u": "tbsp",
+    "n": "peanuts"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "mustard seeds"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "cumin seeds"
+   },
+   {
+    "q": 10,
+    "u": "",
+    "n": "curry leaves"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green chillies, chopped"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": 0.5,
+    "u": "",
+    "n": "lemon"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "oil"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "grated coconut"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "coriander leaves"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Rinse the poha and drain. Sprinkle with salt and sugar, mix, and keep aside for 5 minutes.",
+   "Fry the peanuts in the oil until crunchy, about 2 minutes, and take them out.",
+   "In the same oil, add the mustard seeds and cumin, then the curry leaves and green chillies.",
+   "Add the onions and cook until translucent, about 4 minutes. Stir in the turmeric.",
+   "Add the poha and peanuts, mix gently, cover and cook on a low flame for 2–3 minutes.",
+   "Finish with lemon juice, coconut and coriander."
+  ],
+  "tip": "Onions should be soft and sweet, not brown. That's the whole difference in kanda poha.",
+  "sell": null,
+  "kit": null,
+  "at": 1794168000000,
+  "sample": true
+ },
+ {
+  "id": "pav-bhaji",
+  "dish": "Pav Bhaji",
+  "title": "Mumbai street-style on a tawa",
+  "aka": [
+   "bhaji pav",
+   "pav bhaaji"
+  ],
+  "cat": "Street food",
+  "diet": "veg",
+  "mins": 45,
+  "level": "Medium",
+  "serves": 4,
+  "cost": 220,
+  "kitchen": "Mumbai Tapri",
+  "city": "Mumbai",
+  "base": {
+   "likes": 233,
+   "made": 58,
+   "stars": 4.7
+  },
+  "ing": [
+   {
+    "q": 3,
+    "u": "",
+    "n": "potatoes, medium"
+   },
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "cauliflower florets"
+   },
+   {
+    "q": 0.5,
+    "u": "cup",
+    "n": "green peas"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "capsicum, finely chopped"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "onions, finely chopped"
+   },
+   {
+    "q": 4,
+    "u": "",
+    "n": "tomatoes, finely chopped"
+   },
+   {
+    "q": 1,
+    "u": "tbsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "pav bhaji masala"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "kashmiri red chilli powder"
+   },
+   {
+    "q": 6,
+    "u": "tbsp",
+    "n": "butter"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "lemon"
+   },
+   {
+    "q": 0.25,
+    "u": "cup",
+    "n": "coriander leaves"
+   },
+   {
+    "q": 8,
+    "u": "",
+    "n": "pav"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Pressure cook the potatoes, cauliflower and peas with a little water for 3 whistles. Mash well.",
+   "Heat 3 tbsp butter on a wide tawa or pan. Sauté the onions for 4 minutes, add the ginger-garlic paste and capsicum and cook for 3 minutes.",
+   "Add the tomatoes, chilli powder and pav bhaji masala. Cook until mushy, mashing as you go, about 6 minutes.",
+   "Add the mashed vegetables and half a cup of water. Mash everything together and simmer for 10 minutes. Add salt.",
+   "Finish with 1 tbsp butter, lemon juice and coriander.",
+   "Slit the pav and toast in the remaining butter with a pinch of pav bhaji masala until crisp at the edges.",
+   "Serve with chopped onion, a lemon wedge and a cube of butter on top."
+  ],
+  "tip": "Use a masher right in the pan. The texture comes from mashing while it cooks, not from a blender.",
+  "sell": {
+   "price": 120,
+   "per": "plate · 2 pav",
+   "area": "Dadar West, Mumbai",
+   "note": "Evenings, 6–10 pm"
+  },
+  "kit": null,
+  "at": 1794366000000,
+  "sample": true
+ },
+ {
+  "id": "masala-dosa",
+  "dish": "Masala Dosa",
+  "title": "Crispy dosa with aloo bhaji",
+  "aka": [
+   "dosa",
+   "dosai",
+   "aloo dosa"
+  ],
+  "cat": "Breakfast",
+  "diet": "veg",
+  "mins": 60,
+  "level": "Hard",
+  "serves": 4,
+  "cost": 160,
+  "kitchen": "Amma's Kitchen",
+  "city": "Chennai",
+  "base": {
+   "likes": 187,
+   "made": 26,
+   "stars": 4.8
+  },
+  "ing": [
+   {
+    "q": 2,
+    "u": "cup",
+    "n": "idli rice"
+   },
+   {
+    "q": 0.5,
+    "u": "cup",
+    "n": "urad dal"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "chana dal"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "fenugreek seeds (methi)"
+   },
+   {
+    "q": 4,
+    "u": "",
+    "n": "potatoes, boiled"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "onions, sliced"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "mustard seeds"
+   },
+   {
+    "q": 10,
+    "u": "",
+    "n": "curry leaves"
+   },
+   {
+    "q": 3,
+    "u": "",
+    "n": "green chillies, slit"
+   },
+   {
+    "q": 1,
+    "u": "inch",
+    "n": "ginger, chopped"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "oil, plus more for the dosas"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Soak the rice in one bowl, and the urad dal, chana dal and methi seeds together in another, for 5–6 hours.",
+   "Grind the dal mix to a fluffy batter using ice-cold water, then grind the rice slightly coarse. Mix both with salt, by hand.",
+   "Ferment overnight (8–12 hours) in a warm place until the batter doubles.",
+   "For the bhaji: heat the oil and add the mustard seeds. Add the curry leaves, green chillies, ginger and onions and cook until soft. Add the turmeric, crumbled potatoes, salt and a quarter cup of water. Simmer for 3 minutes.",
+   "Heat a cast-iron tawa until very hot, then lower the flame. Spread a ladle of batter in circles, thin from the centre out.",
+   "Drizzle oil around the edges and cook on a medium flame until the bottom is golden and crisp, about 2 minutes.",
+   "Put 2 tbsp bhaji in the centre, fold, and serve with coconut chutney and sambar."
+  ],
+  "tip": "Sprinkle water on the hot tawa and wipe it with half an onion before each dosa. It stops sticking and the dosa spreads thin.",
+  "sell": {
+   "price": 90,
+   "per": "dosa with chutney & sambar",
+   "area": "Mylapore, Chennai",
+   "note": "Breakfast, 7–10:30 am"
+  },
+  "kit": {
+   "price": 149,
+   "has": "1 kg fresh fermented dosa batter"
+  },
+  "at": 1793574000000,
+  "sample": true
+ },
+ {
+  "id": "dal-tadka",
+  "dish": "Dal Tadka",
+  "title": "Dhaba-style double tadka",
+  "aka": [
+   "dal fry",
+   "arhar dal",
+   "toor dal",
+   "yellow dal"
+  ],
+  "cat": "Main course",
+  "diet": "veg",
+  "mins": 35,
+  "level": "Easy",
+  "serves": 4,
+  "cost": 90,
+  "kitchen": "Sharma Ji Ki Rasoi",
+  "city": "Delhi",
+  "base": {
+   "likes": 142,
+   "made": 69,
+   "stars": 4.6
+  },
+  "ing": [
+   {
+    "q": 0.75,
+    "u": "cup",
+    "n": "toor dal"
+   },
+   {
+    "q": 0.25,
+    "u": "cup",
+    "n": "masoor dal"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "onion, chopped"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "tomato, chopped"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green chillies, chopped"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "ghee"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "cumin seeds"
+   },
+   {
+    "q": 4,
+    "u": "cloves",
+    "n": "garlic, sliced"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "dry red chillies"
+   },
+   {
+    "q": 1,
+    "u": "pinch",
+    "n": "hing"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "kashmiri red chilli powder"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "coriander leaves"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Wash the dals and pressure cook with 3 cups of water, turmeric and salt for 3–4 whistles. Whisk until smooth.",
+   "First tadka: heat 1 tbsp ghee and add half the cumin, then the onion, green chillies and ginger-garlic paste. Cook until golden, add the tomato and cook until soft.",
+   "Pour in the cooked dal, adjust the water and simmer for 5 minutes.",
+   "Second tadka: heat 1 tbsp ghee until very hot. Add the rest of the cumin and the sliced garlic until golden, then the dry red chillies, hing and kashmiri chilli powder. Pour it over the dal right away.",
+   "Garnish with coriander and serve with jeera rice."
+  ],
+  "tip": "Pour the second tadka at the table. The sizzle is half the taste, and the smell brings everyone to the kitchen.",
+  "sell": null,
+  "kit": null,
+  "at": 1794549600000,
+  "sample": true
+ },
+ {
+  "id": "dimer-dalna",
+  "dish": "Egg Curry",
+  "title": "Dimer dalna (Bengali egg & potato curry)",
+  "aka": [
+   "anda curry",
+   "dimer dalna",
+   "egg masala",
+   "ande ki sabzi"
+  ],
+  "cat": "Main course",
+  "diet": "egg",
+  "mins": 35,
+  "level": "Medium",
+  "serves": 3,
+  "cost": 120,
+  "kitchen": "Bong Bites",
+  "city": "Kolkata",
+  "base": {
+   "likes": 119,
+   "made": 33,
+   "stars": 4.6
+  },
+  "ing": [
+   {
+    "q": 6,
+    "u": "",
+    "n": "eggs, hard-boiled"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "potatoes, halved"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "onion, large, made into a paste"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "tomato, chopped"
+   },
+   {
+    "q": 2,
+    "u": "tsp",
+    "n": "ginger-garlic paste"
+   },
+   {
+    "q": 4,
+    "u": "tbsp",
+    "n": "mustard oil"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "turmeric"
+   },
+   {
+    "q": 1.5,
+    "u": "tsp",
+    "n": "kashmiri red chilli powder"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "cumin powder"
+   },
+   {
+    "q": 1,
+    "u": "",
+    "n": "bay leaf"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green cardamom"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "cloves"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "sugar"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "garam masala"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Peel the eggs and make light slits on them. Rub the eggs and potatoes with a pinch of turmeric and salt.",
+   "Heat the mustard oil until it smokes lightly, then lower the flame. Fry the eggs for 2 minutes until they blister and take them out. Fry the potatoes until golden.",
+   "In the same oil, add the bay leaf, cardamom and cloves. Add the onion paste and cook for 6–8 minutes until golden.",
+   "Add the ginger-garlic paste, tomato, turmeric, chilli powder and cumin powder. Cook until the oil separates, sprinkling water if it sticks.",
+   "Add the potatoes and 1.5 cups of hot water. Cover and cook until the potatoes are tender, about 12 minutes.",
+   "Add the eggs, salt, sugar and garam masala. Simmer for 3 minutes and serve with rice."
+  ],
+  "tip": "Frying the eggs first is what makes it a dalna. The blistered skin soaks up the gravy.",
+  "sell": null,
+  "kit": null,
+  "at": 1794189600000,
+  "sample": true
+ },
+ {
+  "id": "gulab-jamun",
+  "dish": "Gulab Jamun",
+  "title": "Soft milk-powder gulab jamun",
+  "aka": [
+   "jamun",
+   "mithai",
+   "sweet",
+   "dessert"
+  ],
+  "cat": "Sweets",
+  "diet": "veg",
+  "mins": 50,
+  "level": "Medium",
+  "serves": 8,
+  "cost": 180,
+  "kitchen": "Mithai Ghar",
+  "city": "Jaipur",
+  "base": {
+   "likes": 205,
+   "made": 40,
+   "stars": 4.7
+  },
+  "ing": [
+   {
+    "q": 1,
+    "u": "cup",
+    "n": "milk powder"
+   },
+   {
+    "q": 3,
+    "u": "tbsp",
+    "n": "maida"
+   },
+   {
+    "q": 1,
+    "u": "pinch",
+    "n": "baking soda"
+   },
+   {
+    "q": 1,
+    "u": "tbsp",
+    "n": "ghee"
+   },
+   {
+    "q": 4,
+    "u": "tbsp",
+    "n": "milk, approximately"
+   },
+   {
+    "q": 1.5,
+    "u": "cup",
+    "n": "sugar"
+   },
+   {
+    "q": 1.5,
+    "u": "cup",
+    "n": "water"
+   },
+   {
+    "q": 4,
+    "u": "",
+    "n": "green cardamom, crushed"
+   },
+   {
+    "q": 1,
+    "u": "tsp",
+    "n": "rose water"
+   },
+   {
+    "q": 2,
+    "u": "cup",
+    "n": "oil or ghee, for frying"
+   }
+  ],
+  "steps": [
+   "Make the syrup: boil the sugar and water with the cardamom for 5–6 minutes until slightly sticky (no string). Add the rose water and keep it warm.",
+   "Mix the milk powder, maida and baking soda. Rub in the ghee.",
+   "Add the milk a spoon at a time to make a soft, slightly sticky dough. Don't knead. Rest for 5 minutes.",
+   "Grease your palms and roll 16 small balls with no cracks.",
+   "Heat the oil on a low flame. Fry the balls, gently swirling the oil, until deep golden all over, about 8 minutes.",
+   "Drop them straight into the warm syrup. Soak for at least 1 hour; they will nearly double in size."
+  ],
+  "tip": "If the jamuns crack in the oil, the dough needs a few more drops of milk. If they flatten, work in a little more milk powder.",
+  "sell": {
+   "price": 250,
+   "per": "box of 12",
+   "area": "Malviya Nagar, Jaipur",
+   "note": "Order 1 day ahead"
+  },
+  "kit": null,
+  "at": 1793916000000,
+  "sample": true
+ },
+ {
+  "id": "onion-pakoda",
+  "dish": "Onion Pakoda",
+  "title": "Crispy pakoda that stays crisp",
+  "aka": [
+   "kanda bhaji",
+   "pyaz pakoda",
+   "onion pakora",
+   "bhajiya"
+  ],
+  "cat": "Snacks",
+  "diet": "veg",
+  "mins": 25,
+  "level": "Easy",
+  "serves": 3,
+  "cost": 50,
+  "kitchen": "Amma's Kitchen",
+  "city": "Chennai",
+  "base": {
+   "likes": 126,
+   "made": 52,
+   "stars": 4.6
+  },
+  "ing": [
+   {
+    "q": 3,
+    "u": "",
+    "n": "onions, thinly sliced"
+   },
+   {
+    "q": 0.75,
+    "u": "cup",
+    "n": "besan"
+   },
+   {
+    "q": 2,
+    "u": "tbsp",
+    "n": "rice flour"
+   },
+   {
+    "q": 2,
+    "u": "",
+    "n": "green chillies, chopped"
+   },
+   {
+    "q": 1,
+    "u": "inch",
+    "n": "ginger, grated"
+   },
+   {
+    "q": 8,
+    "u": "",
+    "n": "curry leaves, chopped"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "red chilli powder"
+   },
+   {
+    "q": 0.5,
+    "u": "tsp",
+    "n": "ajwain"
+   },
+   {
+    "q": 2,
+    "u": "cup",
+    "n": "oil, for frying"
+   },
+   {
+    "q": null,
+    "u": "to taste",
+    "n": "salt"
+   }
+  ],
+  "steps": [
+   "Toss the sliced onions with salt and keep aside for 10 minutes. They will release water.",
+   "Add the besan, rice flour, green chillies, ginger, curry leaves, chilli powder and ajwain. Mix with your hands. Add water only if the mix is too dry to bind.",
+   "Pour 1 tbsp of hot oil over the mix and stir. This makes the pakodas crisp.",
+   "Heat the oil for frying. Drop small, loose clusters into it on a medium flame.",
+   "Fry for 4–5 minutes, turning, until deep golden and crisp. Drain on paper."
+  ],
+  "tip": "Let the onions sweat in salt first. Their own water binds the besan, so you need almost none, and they stay crisp for hours.",
+  "sell": null,
+  "kit": null,
+  "at": 1794632400000,
+  "sample": true
+ }
+]

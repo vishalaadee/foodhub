@@ -1,0 +1,14 @@
+{
+  "name": "FoodHub",
+  "short_name": "FoodHub",
+  "description": "Search any dish, see every way people cook it, share your own recipes and earn Tadka points.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDEFEA",
+  "theme_color": "#E09A0A",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

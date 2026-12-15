@@ -1,439 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital FoodHub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam&family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap">
-<style>
-:root{
-  /* Layout: one phone-width column (top bar, scrolling page, bottom tabs). Recipe covers are printed like Indian spice-tin labels. */
-  --bg:#EDEFEA;
-  --surface:#FFFFFF;
-  --surface-2:#F5F6F2;
-  --ink:#1B1A17;
-  --ink-2:#55534C;
-  --ink-3:#7E7B73;
-  --line:#DADBD3;
-  --accent:#E09A0A;
-  --accent-ink:#271A00;
-  --accent-soft:#FBEDCB;
-  --like:#C9381F;
-  --good:#2B7743;
-  --font-display:"Rozha One","Tiro Devanagari Hindi",Georgia,"Times New Roman",serif;
-  --font-body:"Mukta","Hind","Segoe UI",system-ui,-apple-system,sans-serif;
-  --font-hand:"Kalam","Segoe Print","Bradley Hand",cursive;
-  --r:8px;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#111210;--surface:#1A1B18;--surface-2:#22241F;--ink:#F0EEE7;--ink-2:#BAB7AD;--ink-3:#8F8C82;--line:#30322C;
-    --accent:#F2B12E;--accent-ink:#231700;--accent-soft:#3A2E10;--like:#FF6B4F;--good:#5DBE7D;color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#111210;--surface:#1A1B18;--surface-2:#22241F;--ink:#F0EEE7;--ink-2:#BAB7AD;--ink-3:#8F8C82;--line:#30322C;
-  --accent:#F2B12E;--accent-ink:#231700;--accent-soft:#3A2E10;--like:#FF6B4F;--good:#5DBE7D;color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
-img{max-width:100%;display:block}
-h1,h2,h3{margin:0;text-wrap:balance}
-p{margin:0}
-ul,ol{margin:0;padding:0}
-.num{font-variant-numeric:tabular-nums}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.muted{color:var(--ink-3)}
-.ic{flex:none;vertical-align:middle}
-
-/* shell */
-#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
-@media (min-width:600px){#app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
-.top{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
-.brand{font-family:var(--font-display);font-size:25px;line-height:1;background:none;border:0;padding:4px 0;display:flex;align-items:center;gap:3px;color:var(--ink)}
-.brand span{background:var(--accent);color:var(--accent-ink);padding:2px 5px 0;border-radius:3px}
-.top-sp{flex:1}
-.tadka-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:700;min-height:36px}
-.tadka-pill .ic{color:var(--like)}
-.me-btn{background:none;border:0;padding:2px;border-radius:50%;min-width:40px;min-height:40px;display:grid;place-items:center}
-.av{border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;font-weight:700;line-height:1;overflow:hidden;background:var(--surface-2)}
-#banner:empty{display:none}
-.banner{flex:none;padding:9px 16px;font-size:14px;background:var(--accent-soft);border-bottom:1px solid var(--line);color:var(--ink)}
-main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px 6px}
-.tab{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:600;color:var(--ink-3);padding:4px 0 2px;min-height:50px;justify-content:flex-end;position:relative}
-.tab[aria-current="page"]{color:var(--ink)}
-.tab[aria-current="page"]::before{content:"";position:absolute;top:-5px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
-.tab-post .plus{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin-top:-20px;border:3px solid var(--surface);box-shadow:0 3px 10px rgba(0,0,0,.18)}
-.tab-post[aria-current="page"]::before{display:none}
-
-/* type */
-.h1{font-family:var(--font-display);font-size:30px;line-height:1.06;font-weight:400}
-.h2{font-family:var(--font-display);font-size:22px;line-height:1.12;font-weight:400}
-.lead{color:var(--ink-2)}
-.hint{font-size:13.5px;color:var(--ink-3)}
-.pad{padding:16px}
-.stack{display:flex;flex-direction:column;gap:16px}
-.sec{padding:12px 16px 4px;display:flex;flex-direction:column;gap:12px}
-.sec-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:12px 14px;font-size:14.5px;color:var(--ink-2)}
-.note b{color:var(--ink)}
-
-/* controls */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn-ink{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.btn-sm{min-height:36px;padding:5px 11px;font-size:14px}
-.btn-block{width:100%}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:inherit}
-.link.small{font-size:13px;font-weight:500;color:var(--ink-3)}
-.link.danger{color:var(--like)}
-.icon-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:none;border:0;color:var(--ink);text-decoration:none}
-.icon-btn.sm{width:36px;height:36px}
-.icon-btn.on{color:var(--accent)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.scroll-x{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
-.scroll-x::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;gap:6px}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.chip-n{color:var(--ink-3);font-weight:500;font-size:13px}
-.chip-sm{min-height:32px;padding:3px 10px;font-size:13.5px}
-.chip-x .ic{opacity:.7}
-.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:none;padding:5px 12px;border-radius:7px;font-size:14px;font-weight:600;color:var(--ink-2);min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
-.seg-wide{display:flex}
-.seg-wide button{flex:1}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:3px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);vertical-align:1px;line-height:1.5}
-.tag-promo{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.stepper button{width:38px;height:38px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
-.stepper span{min-width:80px;text-align:center;font-size:14px;font-weight:600}
-input[type=text],input[type=number],input[type=search],select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}
-textarea{min-height:72px;resize:vertical;line-height:1.4}
-.toggle{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
-.toggle input{width:20px;height:20px;accent-color:var(--accent);flex:none}
-
-/* diet marks (Indian veg / non-veg labels) */
-.diet{display:inline-grid;place-items:center;width:15px;height:15px;border:1.5px solid var(--dc);border-radius:2px;flex:none;background:#fff;vertical-align:-2px}
-.diet::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--dc)}
-.diet.veg{--dc:#2B7743}
-.diet.egg{--dc:#B7790A}
-.diet.nonveg{--dc:#8E3B17}
-.diet.nonveg::after{width:0;height:0;border-radius:0;background:none;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--dc)}
-
-/* label covers */
-.cover{position:relative;container-type:inline-size;background:var(--bg-c);color:var(--fg-c);overflow:hidden;aspect-ratio:4/3;display:flex}
-.cover::before{content:"";position:absolute;inset:0;pointer-events:none}
-.pat-dots::before{background:radial-gradient(circle,var(--pc) 1.7px,transparent 2.2px) 0 0/12px 12px}
-.pat-gingham::before{background:linear-gradient(90deg,var(--pc) 50%,transparent 0) 0 0/18px 18px,linear-gradient(var(--pc) 50%,transparent 0) 0 0/18px 18px}
-.pat-jaali::before{background:repeating-linear-gradient(45deg,var(--pc) 0 1.5px,transparent 1.5px 13px),repeating-linear-gradient(-45deg,var(--pc) 0 1.5px,transparent 1.5px 13px)}
-.pat-stripes::before{background:repeating-linear-gradient(135deg,var(--pc) 0 7px,transparent 7px 16px)}
-.pat-sun::before{background:repeating-conic-gradient(from 0deg at 50% 120%,var(--pc) 0 5deg,transparent 5deg 10deg)}
-.cover-frame{position:relative;flex:1;margin:6.5cqi;border:3px double currentColor;border-radius:4px;background:var(--bg-c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4cqi 6cqi;gap:1.6cqi;min-width:0}
-.cover-kicker{font-size:clamp(8.5px,4cqi,13px);letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.86;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cover-dish{font-family:var(--font-display);font-size:clamp(16px,10.5cqi,46px);line-height:1.02;text-wrap:balance;overflow-wrap:anywhere}
-.cover-sub{font-size:clamp(10px,4.3cqi,16px);line-height:1.2;opacity:.92;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cover.photo{background:#222}
-.cover.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover.photo .cover-frame{visibility:hidden}
-.cover.photo::before{display:none}
-.sticker{position:absolute;right:4cqi;top:4cqi;width:22cqi;min-width:44px;max-width:84px;aspect-ratio:1;border-radius:50%;background:#FFF6DF;color:#2A1B00;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(9px,3.6cqi,13px);line-height:1.05;transform:rotate(-11deg);border:2px dashed rgba(42,27,0,.45);box-shadow:0 2px 0 rgba(0,0,0,.22)}
-.sticker b{font-size:1.25em}
-.ribbon{position:absolute;left:0;top:8cqi;background:#1B1A17;color:#FFF6DF;font-size:12px;font-weight:700;padding:3px 9px 2px 7px;display:flex;gap:4px;align-items:center;border-radius:0 4px 4px 0}
-.cover.thumb{aspect-ratio:1;width:56px;border-radius:6px}
-.cover.thumb .thumb-l{position:relative;margin:auto;font-family:var(--font-display);font-size:26px;line-height:1;background:var(--bg-c);padding:4px 7px 1px;border-radius:3px;border:2px double currentColor}
-.cover.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.d-cover .cover{aspect-ratio:16/10}
-
-/* hero + feed */
-.hero{padding:20px 16px 12px;display:flex;flex-direction:column;gap:12px}
-.hero-q{font-family:var(--font-display);font-size:clamp(32px,9vw,42px);line-height:1;font-weight:400}
-.hero-sub{color:var(--ink-2);font-size:15.5px;max-width:42ch}
-.searchbar{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:3px 4px 3px 12px}
-.searchbar:focus-within{outline:2.5px solid var(--accent);outline-offset:2px}
-.searchbar input{flex:1;min-width:0;border:0;background:transparent;padding:9px 0;font-size:16px;outline:none;min-height:40px}
-.searchbar input::-webkit-search-cancel-button{display:none}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;min-width:0}
-.rcard-body{padding:9px 10px 6px;display:flex;flex-direction:column;gap:2px;flex:1}
-.rcard-dish{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);min-width:0}
-.rcard-dish span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rcard-title{font-weight:600;font-size:15px;line-height:1.25}
-.rcard-by{font-size:13px;color:var(--ink-2)}
-.rcard-meta{font-size:12.5px;color:var(--ink-3);display:flex;gap:5px;align-items:center}
-.rcard-eng{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:4px;font-size:13px;color:var(--ink-2)}
-.eng{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;min-height:34px;font-weight:600;color:inherit}
-.eng.on{color:var(--like)}
-.promo{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.promo .rcard{flex:0 0 58%;scroll-snap-align:start}
-.welcome{margin:14px 16px 0;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.role-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.role{border:1.5px solid var(--line);border-radius:var(--r);padding:12px;text-align:left;background:var(--surface-2);display:flex;flex-direction:column;gap:4px}
-.role b{font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.1}
-.role span{font-size:13.5px;color:var(--ink-2);line-height:1.3}
-.skel{background:linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2));background-size:200% 100%;animation:sh 1.3s infinite linear;border-radius:4px}
-@keyframes sh{to{background-position:-200% 0}}
-.empty{padding:28px 16px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;color:var(--ink-2)}
-.empty h3{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--ink)}
-.empty p{max-width:36ch}
-
-/* search */
-.results{display:flex;flex-direction:column}
-.group{border-top:2px solid var(--ink);padding-top:10px;margin-top:18px}
-.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.group-dish{font-family:var(--font-display);font-size:25px;font-weight:400;line-height:1.1}
-.group-n{font-size:13px;color:var(--ink-3)}
-.group-foot{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
-.ways{list-style:none}
-.way{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
-.way-rank{font-family:var(--font-display);font-size:22px;line-height:1.1;color:var(--ink-3);text-align:center}
-.way.best .way-rank{color:var(--ink)}
-.way-main{display:flex;flex-direction:column;gap:2px;min-width:0}
-.best-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent-ink);background:var(--accent);padding:1px 7px;border-radius:3px;margin-bottom:2px}
-.way-title{font-weight:600;line-height:1.25;display:flex;gap:6px;align-items:baseline}
-.way-by{font-size:13.5px;color:var(--ink-2)}
-.way-meta{font-size:13px;color:var(--ink-3)}
-.way-meta b{color:var(--ink);font-weight:600}
-.why{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:4px 4px 0 0;color:var(--ink-2);background:var(--surface)}
-.way-score{text-align:right;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
-.way-score b{display:block;font-size:16px;color:var(--ink)}
-.cmp-wrap{overflow-x:auto;margin:12px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-.cmp{border-collapse:collapse;font-size:13.5px;width:100%}
-.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
-.cmp thead th{font-weight:700;min-width:130px;color:var(--ink)}
-.cmp tbody th{color:var(--ink-3);font-weight:500;white-space:nowrap;position:sticky;left:0;background:var(--surface)}
-.list{list-style:none}
-.list-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.lr-hit{display:flex;gap:12px;align-items:center;flex:1;min-width:0;cursor:pointer}
-.lr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.lr-title{font-weight:600;display:flex;gap:6px;align-items:center}
-.lr-sub{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
-.lr-pct{font-weight:700;font-size:14px}
-.lr-actions{display:flex}
-.match{display:flex;align-items:center;gap:8px;margin-top:4px}
-.match-bar{flex:0 0 64px;height:6px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
-.match-bar span{display:block;height:100%;background:var(--good)}
-.match-t{font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* recipe sheet */
-#sheet{position:fixed;inset:0;z-index:30;display:flex;justify-content:center;background:rgba(0,0,0,.4)}
-#sheet[hidden]{display:none}
-.sheet{width:100%;max-width:560px;height:100%;background:var(--bg);display:flex;flex-direction:column;animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(22px);opacity:.5}to{transform:none;opacity:1}}
-.sheet-bar{flex:none;display:flex;align-items:center;gap:2px;padding:4px 6px;background:var(--surface);border-bottom:1px solid var(--line)}
-.sheet-title{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
-.sheet-body{flex:1;min-height:0;overflow-y:auto;padding-bottom:40px}
-.d-head{padding:16px 16px 6px;display:flex;flex-direction:column;gap:5px}
-.d-dish{font-family:var(--font-display);font-size:36px;line-height:1;font-weight:400}
-.d-title{font-size:18px;color:var(--ink-2);line-height:1.3}
-.bestline{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:3px 10px;border-radius:4px}
-.rankline{font-size:13.5px;color:var(--ink-2)}
-.byline{display:flex;align-items:center;gap:10px;margin-top:8px}
-.who{flex:1;min-width:0;display:flex;flex-direction:column}
-.who b{font-weight:700;line-height:1.2}
-.who span{font-size:13px;color:var(--ink-3)}
-.d-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 16px}
-.d-stats>div{padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;border-right:1px solid var(--line);text-align:center}
-.d-stats>div:last-child{border-right:0}
-.k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);font-weight:600}
-.v{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:5px}
-.v small{font-weight:500;color:var(--ink-3)}
-.d-eng{display:flex;gap:8px;flex-wrap:wrap;padding:6px 16px 10px}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700;min-height:40px}
-.pill small{font-weight:500;color:var(--ink-3)}
-.pill.on{color:var(--like);border-color:currentColor}
-.pill-static{cursor:default}
-.market{margin:8px 16px 14px;border:2px dashed var(--ink);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:12px;background:var(--surface)}
-.market-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:6px}
-.market-empty{border-style:dashed;border-color:var(--line);flex-direction:row;align-items:center;justify-content:space-between;font-size:14px}
-.offer{display:flex;gap:12px;align-items:center}
-.offer+.offer{border-top:1px dotted var(--line);padding-top:12px}
-.offer-main{flex:1;min-width:0}
-.offer-price{font-family:var(--font-display);font-size:24px;line-height:1.1}
-.offer-price small{font-family:var(--font-body);font-size:13.5px;color:var(--ink-2)}
-.offer-sub{font-size:13px;color:var(--ink-2);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.d-sec{padding:18px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ing{list-style:none}
-.ing-row{width:100%;display:grid;grid-template-columns:22px 88px minmax(0,1fr);gap:10px;align-items:baseline;background:none;border:0;border-bottom:1px dotted var(--line);padding:9px 0;text-align:left}
-.ing-row .box{width:20px;height:20px;border:1.5px solid var(--ink-3);border-radius:4px;display:grid;place-items:center;align-self:center;color:#fff}
-.ing-row.on .box{background:var(--good);border-color:var(--good)}
-.ing-row.on .nm{text-decoration:line-through;color:var(--ink-3)}
-.qty{font-weight:700;font-variant-numeric:tabular-nums}
-.ing-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;font-size:14px;color:var(--ink-2);flex-wrap:wrap}
-.steps{list-style:none;display:flex;flex-direction:column}
-.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:9px 0}
-.n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--ink);display:grid;place-items:center;font-family:var(--font-display);font-size:16px;line-height:1;padding-top:3px}
-.tchip{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:0 8px;font-size:inherit;font-weight:700;line-height:1.55}
-.tip{margin:4px 16px 18px;padding:12px 16px 14px 18px;background:var(--surface);background-image:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px);background-position:0 30px;border-left:4px solid var(--like);border-radius:2px;font-family:var(--font-hand);font-size:18px;line-height:30px;color:var(--ink)}
-.tip-k{display:block;font-family:var(--font-body);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);line-height:30px}
-.madeit{margin:0 16px 18px;padding:16px;background:var(--ink);color:var(--surface);border-radius:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.madeit h3{font-family:var(--font-display);font-size:26px;font-weight:400;line-height:1}
-.madeit p{opacity:.85;font-size:14.5px}
-.madeit .btn:not(.btn-primary){background:transparent;color:var(--surface);border-color:currentColor}
-.cform{display:flex;flex-direction:column;gap:8px}
-.comments{list-style:none;display:flex;flex-direction:column;gap:14px;padding-top:6px}
-.cm{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
-.cm-head{font-size:13.5px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
-.cm-head b{font-weight:700}
-.cm-head span{color:var(--ink-3)}
-.cm p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-
-/* bottom-sheet modal */
-#modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.48);display:flex;align-items:flex-end;justify-content:center}
-#modal[hidden]{display:none}
-.modal-card{width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--surface);border-radius:16px 16px 0 0;padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px;animation:up .2s ease-out}
-.stars-in{display:flex;gap:6px}
-.stars-in button{width:50px;height:50px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-3);display:grid;place-items:center}
-.stars-in button.on{color:#B7790A;border-color:var(--accent);background:var(--accent-soft)}
-.pick{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r)}
-.pick-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
-.pick-row:last-child{border-bottom:0}
-.pick-row input{width:20px;height:20px;accent-color:var(--accent)}
-.err{color:var(--like);font-weight:600;font-size:14px}
-.err:empty{display:none}
-
-/* cook mode */
-#cook{position:fixed;inset:0;z-index:50;background:#1B1A17;color:#F6F2E8;display:flex;justify-content:center}
-#cook[hidden]{display:none}
-.cook{width:100%;max-width:560px;display:flex;flex-direction:column;padding:12px 18px 20px;gap:14px}
-.cook .icon-btn{color:#F6F2E8}
-.cook-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C9C3B4}
-.cook-dish{font-family:var(--font-display);font-size:28px;line-height:1.05}
-.cook-dots{display:flex;gap:5px}
-.cook-dots span{flex:1;height:4px;border-radius:4px;background:rgba(246,242,232,.2)}
-.cook-dots span.on{background:#F2B12E}
-.cook-step{font-size:clamp(22px,6vw,28px);line-height:1.38;flex:1;overflow-y:auto}
-.cook-step .tchip{background:#F2B12E;border-color:#F2B12E;color:#231700}
-.cook-ings{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cook-ing{border:1px solid rgba(246,242,232,.3);border-radius:999px;padding:3px 10px;font-size:14px}
-.cook-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px}
-.cook-nav .btn{min-height:54px;font-size:17px}
-.cook-nav .btn:not(.btn-primary){background:transparent;color:#F6F2E8;border-color:rgba(246,242,232,.35)}
-.cook .btn-primary{background:#F2B12E;border-color:#F2B12E;color:#231700}
-
-/* timer + toast */
-#timer{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;background:var(--ink);color:var(--surface);border-radius:999px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.28);max-width:calc(100% - 24px)}
-#timer[hidden]{display:none}
-#timer .t-left{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-#timer .t-label{font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
-#timer.done{background:var(--like);color:#fff}
-#timer .btn{min-height:34px}
-#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);opacity:0;transition:opacity .2s,transform .2s;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;z-index:70;pointer-events:none;max-width:calc(100% - 32px);width:max-content;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* rewards */
-.wallet{position:relative;background:var(--ink);color:var(--surface);border-radius:12px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px}
-.wallet::before,.wallet::after{content:"";position:absolute;top:calc(100% - 64px);width:22px;height:22px;border-radius:50%;background:var(--bg)}
-.wallet::before{left:-11px}
-.wallet::after{right:-11px}
-.wallet .k{color:inherit;opacity:.7}
-.lvl{font-family:var(--font-display);font-size:18px;color:var(--accent)}
-.wallet-num{font-family:var(--font-display);font-size:56px;line-height:1}
-.wallet-num small{font-family:var(--font-body);font-size:16px;font-weight:600;opacity:.7;margin-left:6px}
-.bar{height:8px;background:color-mix(in srgb,var(--surface) 22%,transparent);border-radius:999px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
-.wallet-sub{font-size:14px;opacity:.85}
-.wallet-cut{border-top:2px dashed color-mix(in srgb,var(--surface) 30%,transparent);margin:10px 4px 2px}
-.wallet-foot{font-size:13.5px}
-.wallet-foot span{opacity:.75}
-.lb{list-style:none}
-.lb li{display:grid;grid-template-columns:30px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.lb .rk{font-family:var(--font-display);font-size:21px;text-align:center;line-height:1}
-.lb li.me{background:var(--accent-soft);margin:0 -16px;padding:9px 16px}
-.lb .nm{display:flex;flex-direction:column;min-width:0}
-.lb .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb .nm span{font-size:12.5px;color:var(--ink-3)}
-.lb .pts{font-weight:700;font-variant-numeric:tabular-nums}
-.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
-.badge{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
-.stamp{--sc:var(--like);width:84px;height:84px;border-radius:50%;border:3px double var(--sc);color:var(--sc);display:grid;place-items:center;text-align:center;font-family:var(--font-display);font-size:12.5px;line-height:1.08;padding:6px;transform:rotate(var(--rot,-8deg));text-transform:uppercase;overflow-wrap:anywhere}
-.stamp.long{font-size:10.5px}
-.badge:nth-child(3n+2) .stamp{--sc:var(--good);--rot:6deg}
-.badge:nth-child(3n) .stamp{--sc:#B7790A;--rot:-3deg}
-.badge.locked .stamp{--sc:var(--ink-3);border-style:dashed;opacity:.55;transform:none}
-.badge-d{font-size:12.5px;color:var(--ink-2);line-height:1.25}
-.badge-p{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.earn{list-style:none}
-.earn li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15px}
-.earn b{font-variant-numeric:tabular-nums;color:var(--good);white-space:nowrap}
-
-/* me */
-.profile{display:flex;gap:14px;align-items:center}
-.profile-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.stats4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-.stats4>div{padding:10px 4px;text-align:center;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.stats4>div:last-child{border-right:0}
-.stats4 b{font-family:var(--font-display);font-size:22px;font-weight:400;line-height:1.1}
-.stats4 span{font-size:12px;color:var(--ink-3)}
-.dot{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--like);color:#fff;font-size:11px;font-weight:700;padding:0 5px}
-.order{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:6px}
-.order-top{display:flex;gap:10px;align-items:center}
-.order-body{font-size:14px;color:var(--ink-2)}
-.order-body q{color:var(--ink)}
-.status{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
-.status.accepted,.status.ready{background:var(--accent-soft);border-color:var(--accent)}
-.status.done{color:var(--good);border-color:currentColor}
-.status.declined{color:var(--like);border-color:currentColor}
-.orders{display:flex;flex-direction:column;gap:10px}
-.ev{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.ev small{display:block;color:var(--ink-3);font-size:12.5px}
-.ev .plus-pts{font-weight:700;color:var(--good);font-size:13.5px;white-space:nowrap}
-
-/* forms */
-.form{display:flex;flex-direction:column;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field>span:first-child{font-size:14px;font-weight:700}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ing-edit-head{display:grid;grid-template-columns:62px 84px 1fr 36px;gap:6px}
-.ing-edit{display:grid;grid-template-columns:62px 84px minmax(0,1fr) 36px;gap:6px;align-items:center}
-.ing-edit select{padding:10px 6px}
-.step-edit{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;gap:6px;align-items:start}
-.step-edit .n{margin-top:8px}
-fieldset{border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:0;display:flex;flex-direction:column;gap:12px;background:var(--surface);min-width:0}
-legend{font-weight:700;padding:0 6px}
-.photo-pick{display:grid;place-items:center;border:2px dashed var(--line);border-radius:var(--r);aspect-ratio:16/9;overflow:hidden;position:relative;cursor:pointer;background:var(--surface-2);color:var(--ink-2);text-align:center;font-weight:600}
-.photo-pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.photo-pick .ic{display:block;margin:0 auto 4px}
-.cover-pick{max-width:240px}
-.cover-pick .rcard{pointer-events:none}
-.swatches{display:flex;gap:8px;flex-wrap:wrap}
-.swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--surface);background:var(--sw);box-shadow:0 0 0 1px var(--line)}
-.swatch[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--ink)}
-.form-actions{display:flex;gap:10px}
-.form-actions .btn-block{flex:1}
-.card-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-
-@media (max-width:360px){.grid{gap:8px}.d-dish{font-size:31px}.ing-row{grid-template-columns:22px 76px minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div id="app">
-  <header class="top" id="top"></header>
-  <div id="banner"></div>
-  <main id="main" aria-live="off"></main>
-  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-</div>
-<div id="sheet" hidden></div>
-<div id="modal" hidden></div>
-<div id="cook" hidden></div>
-<div id="timer" hidden role="timer" aria-live="polite"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="t-left">0:00</span><span class="t-label"></span><button class="btn btn-sm" data-act="timer-stop">Stop</button></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<script>
 (() => {
 'use strict';
 
@@ -506,7 +70,7 @@ const EARN = [
   ['Someone likes your recipe', PTS.likeIn],
   ['Someone comments on your recipe', PTS.commentIn],
   ['Someone cooks it and taps “I made this”', PTS.madeIn],
-  ['Someone orders your dish or kit', PTS.orderIn],
+  ['You accept an order for your dish or kit', PTS.orderIn],
   ['Someone follows your kitchen', PTS.follower],
   ['You cook someone else’s recipe', PTS.madeOut],
   ['You comment on a recipe (once per recipe)', PTS.commentOut]
@@ -530,6 +94,17 @@ const FILTERS = [{k: 'veg', label: 'Veg only'}, {k: 'quick', label: '30 min or l
 const TAB_DEF = [['home', 'Home', 'home'], ['search', 'Search', 'search'], ['post', 'Post', 'plus'], ['rewards', 'Tadka', 'flame'], ['me', 'Me', 'user']];
 const TABS = TAB_DEF.map(t => t[0]);
 const ME_TABS = [['recipes', 'My recipes'], ['orders', 'Orders'], ['activity', 'Activity'], ['saved', 'Saved'], ['cooked', 'Cooked']];
+
+/* ---------- site settings (config.js) ---------- */
+const CFG = window.FOODHUB_CONFIG || {};
+const FB_VER = '12.18.0';
+const ADMIN_UIDS = arr(CFG.adminUids).filter(x => typeof x === 'string' && x && !/paste|your/i.test(x));
+const SHOW_SAMPLES = CFG.showSamples !== false;
+function configured() {
+  const f = CFG.firebase || {};
+  const ok = v => typeof v === 'string' && v.trim() && !/paste|your_|xxxx/i.test(v);
+  return ok(f.apiKey) && ok(f.projectId) && ok(f.authDomain) && ok(f.appId);
+}
 
 /* ---------- words: Hinglish-aware matching ---------- */
 const SYN_MULTI = [['hari mirch', 'green chilli'], ['shimla mirch', 'capsicum'], ['kali mirch', 'black pepper'], ['chai patti', 'tea leaf'], ['lal mirch', 'red chilli']];
@@ -639,8 +214,8 @@ function newDraft() {
 }
 const S = {
   tab: 'home', open: null, status: 'init', slow: false,
-  db: null, user: null, assets: null, me: null, meInfo: null, isOwner: false, canWrite: null, readOnly: false,
-  loaded: {}, def: {}, starters: [], members: {}, kitchens: {}, config: {}, saves: [], names: {},
+  db: null, me: null, meInfo: null, isOwner: false, readOnly: true, authReady: false, profileSynced: false, dbErr: '', loadErr: '',
+  loaded: {}, def: {}, starters: [], members: {}, kitchens: {}, saves: [], ordersIn: [], ordersOut: [], demoOrders: [],
   heroQ: '', q: '', mode: 'dish', filters: {}, compare: null, have: [], haveIn: '', assumeStaples: true,
   feedCat: 'All', feedSort: 'popular', serves: {}, checked: {}, cdraft: {},
   draft: newDraft(), editing: null, formErr: '', busy: false, pf: null, meTab: 'recipes', lbTab: 'week',
@@ -701,43 +276,35 @@ function sanMember(x) {
     comments: arr(x.comments).filter(c => c && RID.test(c.r || '') && typeof c.t === 'string').map(c => ({id: str(c.id, 40), r: c.r, t: str(c.t, 500), at: num(c.at)})),
     made: arr(x.made).filter(m => m && RID.test(m.r || '')).map(m => ({r: m.r, s: clampInt(m.s, 1, 5, 5), n: str(m.n, 200), at: num(m.at)})),
     follows: arr(x.follows).filter(f => f && typeof f.u === 'string' && f.u).map(f => ({u: str(f.u, 200), at: num(f.at)})),
-    orders: arr(x.orders).filter(o => o && RID.test(o.r || '')).map(o => ({id: str(o.id, 40), r: o.r, kind: o.kind === 'kit' ? 'kit' : 'dish', seller: typeof o.seller === 'string' && o.seller ? str(o.seller, 200) : null, qty: clampInt(o.qty, 1, 50, 1), when: str(o.when, 60), note: str(o.note, 300), at: num(o.at)})),
-    status: arr(x.status).filter(s => s && typeof s.o === 'string' && STATUSES.includes(s.s)).map(s => ({o: str(s.o, 40), s: s.s, at: num(s.at)})),
-    boosts: arr(x.boosts).filter(b => b && RID.test(b.r || '')).map(b => ({r: b.r, at: num(b.at), until: num(b.until)}))
+    boosts: arr(x.boosts).filter(b => b && RID.test(b.r || '')).map(b => ({r: b.r, at: num(b.at), until: num(b.until)})),
+    sales: arr(x.sales).filter(s => s && RID.test(s.o || '')).map(s => ({o: s.o, at: num(s.at)})),
+    name: str(x.name, 60).trim(), photo: safePhotoUrl(x.photo)
   };
+}
+function safePhotoUrl(u) { return typeof u === 'string' && /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\/[^\s"'<>]{1,600}$/i.test(u) ? u : ''; }
+function sanOrder(id, x) {
+  if (!x || typeof x !== 'object' || !RID.test(x.r || '') || !RID.test(id || '')) return null;
+  return {id, buyer: str(x.buyer, 128), seller: str(x.seller, 128), r: x.r, dish: str(x.dish, 60), title: str(x.title, 80), kind: x.kind === 'kit' ? 'kit' : 'dish',
+    qty: clampInt(x.qty, 1, 50, 1), price: clampInt(x.price, 0, 100000, 0), when: str(x.when, 60), note: str(x.note, 300), at: num(x.at),
+    status: STATUSES.includes(x.status) ? x.status : 'sent', statusAt: num(x.statusAt)};
 }
 const sanKitchen = x => ({recipes: arr(x && x.recipes).slice(0, 200).map(r => sanRecipe(r, false)).filter(Boolean)});
 const myMember = () => (S.me && S.members[S.me]) || sanMember({});
 const myKitchen = () => (S.me && S.kitchens[S.me]) || {recipes: []};
 
 /* ---------- people ---------- */
-const personName = uid => (S.names[uid] && S.names[uid].name) || '';
+const personName = uid => (S.members[uid] && S.members[uid].name) || (uid && uid === S.me && S.meInfo ? S.meInfo.name : '') || '';
 const displayName = uid => (S.members[uid] && S.members[uid].kitchen) || personName(uid) || (uid === S.me ? 'You' : 'A FoodHub cook');
 const kitchenName = r => r.sample ? r.kitchen : displayName(r.owner);
+const BAD_AV = new Set();
 function initialAv(name, size, h) {
   const p = PAL[h % PAL.length];
   return `<span class="av" style="width:${size}px;height:${size}px;background:${p.bg};color:${p.fg};font-size:${Math.round(size * 0.44)}px" aria-hidden="true">${esc((String(name || '?').trim().charAt(0) || '?').toUpperCase())}</span>`;
 }
 function avatar(uid, size) {
-  const n = S.names[uid];
-  if (n && n.avatarUrl) return `<img class="av" src="${esc(n.avatarUrl)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px" alt="">`;
+  const url = (S.members[uid] && S.members[uid].photo) || (uid && uid === S.me && S.meInfo ? safePhotoUrl(S.meInfo.photo) : '');
+  if (url && !BAD_AV.has(url)) return `<img class="av" src="${esc(url)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px" alt="" referrerpolicy="no-referrer" data-av="${esc(uid)}">`;
   return initialAv(displayName(uid), size, hashStr(uid || ''));
-}
-function resolveNames() {
-  if (!S.user || typeof S.user.profiles !== 'function') return;
-  const ids = new Set([...Object.keys(S.members), ...Object.keys(S.kitchens)]);
-  if (S.me) ids.add(S.me);
-  if (!ids.size) return;
-  Promise.resolve(S.user.profiles([...ids])).then(ps => {
-    let changed = false;
-    for (const id of ids) {
-      const p = ps && ps[id];
-      if (!p) continue;
-      const cur = S.names[id];
-      if (!cur || cur.name !== (p.name || '') || cur.avatarUrl !== (p.avatarUrl || '')) { S.names[id] = {name: p.name || '', avatarUrl: p.avatarUrl || ''}; changed = true; }
-    }
-    if (changed) { dataVersion++; scheduleRender(); }
-  }).catch(() => {});
 }
 
 /* ---------- derived data ---------- */
@@ -745,30 +312,29 @@ function derive() {
   if (D && derivedAt === dataVersion) return D;
   const t = now();
   const raw = [];
-  if (!S.config.hideSamples) for (const s of S.starters) raw.push({...s, owner: null});
+  for (const s of S.starters) raw.push({...s, owner: null});
   for (const [uid, k] of Object.entries(S.kitchens)) {
     const m = S.members[uid];
     for (const r of k.recipes) raw.push({...r, owner: uid, city: (m && m.city) || ''});
   }
   const byId = new Map(), all = [];
   for (const r of raw) if (!byId.has(r.id)) { byId.set(r.id, r); all.push(r); }
-  const L = new Map(), C = new Map(), M = new Map(), O = new Map(), followers = new Map();
+  const L = new Map(), C = new Map(), M = new Map(), followers = new Map();
   const push = (map, k, v) => { const a = map.get(k); if (a) a.push(v); else map.set(k, [v]); };
   for (const [uid, m] of Object.entries(S.members)) {
     const seenL = new Set(), seenM = new Set();
     for (const l of m.likes) if (byId.has(l.r) && !seenL.has(l.r)) { seenL.add(l.r); push(L, l.r, {u: uid, at: l.at}); }
     for (const c of m.comments) if (byId.has(c.r)) push(C, c.r, {u: uid, id: c.id, t: c.t, at: c.at});
     for (const x of m.made) if (byId.has(x.r) && !seenM.has(x.r)) { seenM.add(x.r); push(M, x.r, {u: uid, s: x.s, n: x.n, at: x.at}); }
-    for (const o of m.orders) { const r = byId.get(o.r); if (r && (o.seller || null) === (r.owner || null)) push(O, o.r, {...o, u: uid}); }
     const seenF = new Set();
     for (const f of m.follows) if (f.u !== uid && !seenF.has(f.u)) { seenF.add(f.u); push(followers, f.u, {u: uid, at: f.at}); }
   }
   for (const r of all) {
     const b = r.base || {likes: 0, made: 0, stars: 0};
-    const Lr = L.get(r.id) || [], Cr = C.get(r.id) || [], Mr = M.get(r.id) || [], Or = O.get(r.id) || [];
+    const Lr = L.get(r.id) || [], Cr = C.get(r.id) || [], Mr = M.get(r.id) || [];
     const rated = b.made + Mr.length;
     const stars = rated ? (b.stars * b.made + Mr.reduce((a, x) => a + x.s, 0)) / rated : 0;
-    r.st = {likes: b.likes + Lr.length, comments: Cr.length, made: b.made + Mr.length, stars, rated, L: Lr, C: Cr, M: Mr, O: Or};
+    r.st = {likes: b.likes + Lr.length, comments: Cr.length, made: b.made + Mr.length, stars, rated, L: Lr, C: Cr, M: Mr};
     r.score = r.st.likes + 2 * r.st.comments + 5 * r.st.made + (rated >= 3 ? Math.round((stars - 3) * 20) : 0);
     r.wins = [];
     const kn = r.sample ? r.kitchen : ((S.members[r.owner] && S.members[r.owner].kitchen) || '');
@@ -802,13 +368,7 @@ function derive() {
   derivedAt = dataVersion;
   return D;
 }
-function statusOf(o) {
-  if (!o.seller) return 'demo';
-  const sm = S.members[o.seller];
-  let best = null;
-  for (const s of (sm ? sm.status : [])) if (s.o === o.id && (!best || s.at >= best.at)) best = s;
-  return best ? best.s : 'sent';
-}
+const statusOf = o => o.demo ? 'demo' : (STATUSES.includes(o.status) ? o.status : 'sent');
 function pointsFor(uid, since = 0) {
   const d = derive();
   const p = {post: 0, likeIn: 0, commentIn: 0, madeIn: 0, orderIn: 0, follower: 0, madeOut: 0, commentOut: 0};
@@ -818,7 +378,6 @@ function pointsFor(uid, since = 0) {
     for (const l of r.st.L) if (l.u !== uid && l.at >= since) p.likeIn += PTS.likeIn;
     for (const c of r.st.C) if (c.u !== uid && c.at >= since) p.commentIn += PTS.commentIn;
     for (const m of r.st.M) if (m.u !== uid && m.at >= since) p.madeIn += PTS.madeIn;
-    for (const o of r.st.O) if (o.u !== uid && o.at >= since && statusOf(o) !== 'declined') p.orderIn += PTS.orderIn;
   }
   for (const f of (d.followers.get(uid) || [])) if (f.at >= since) p.follower += PTS.follower;
   const m = S.members[uid];
@@ -827,6 +386,8 @@ function pointsFor(uid, since = 0) {
     for (const x of m.made) { const r = d.byId.get(x.r); if (r && r.owner !== uid && !seenM.has(x.r)) { seenM.add(x.r); if (x.at >= since) p.madeOut += PTS.madeOut; } }
     const seenC = new Set();
     for (const c of m.comments) { const r = d.byId.get(c.r); if (r && r.owner !== uid && !seenC.has(c.r)) { seenC.add(c.r); if (c.at >= since) p.commentOut += PTS.commentOut; } }
+    const seenS = new Set();
+    for (const s of m.sales) if (!seenS.has(s.o)) { seenS.add(s.o); if (s.at >= since) p.orderIn += PTS.orderIn; }
   }
   const total = Object.values(p).reduce((a, b) => a + b, 0);
   const spent = since ? 0 : (m ? m.boosts.length * BOOST.cost : 0);
@@ -868,18 +429,19 @@ function coverOf(r) {
 function cover(r, size) {
   const {p, t} = coverOf(r);
   const style = `--bg-c:${p.bg};--fg-c:${p.fg};--pc:${p.pc}`;
-  const photo = validAsset(r.photo);
-  const img = photo ? `<img src="/_blob/${photo}" alt="${esc(r.dish)}: ${esc(r.title)}" loading="lazy" data-fb="1">` : '';
+  const src = r.preview ? '' : photoSrc(r.photo);
+  const photo = !!src;
+  const img = src ? `<img src="${esc(src)}" alt="${esc(r.dish)}: ${esc(r.title)}" loading="lazy" data-fb="1">` : '';
   if (size === 'thumb') return `<div class="cover thumb pat-${t}" style="${style}"><span class="thumb-l">${esc((r.dish || '?').trim().charAt(0).toUpperCase())}</span>${img}</div>`;
   const sticker = r.sell ? `<span class="sticker" aria-label="Order for ${inr(r.sell.price)}">Order<b>${inr(r.sell.price)}</b></span>` : '';
-  const ribbon = r.rank === 1 && r.ways > 1 ? `<span class="ribbon">${ic('crown', 13)} Best way</span>` : '';
-  return `<div class="cover ${size} pat-${t}${photo ? ' photo' : ''}" style="${style}">${img}<div class="cover-frame" aria-hidden="${photo ? 'true' : 'false'}"><span class="cover-kicker">${esc(kitchenName(r))}</span><span class="cover-dish">${esc(r.dish)}</span><span class="cover-sub">${esc(r.title)}</span></div>${ribbon}${sticker}</div>`;
+  return `<div class="cover ${size} pat-${t}${photo ? ' photo' : ''}" style="${style}">${img}<div class="cover-frame" aria-hidden="${photo ? 'true' : 'false'}"><span class="cover-kicker">${esc(kitchenName(r))}</span><span class="cover-dish">${esc(r.dish)}</span><span class="cover-sub">${esc(r.title)}</span></div>${sticker}</div>`;
 }
 function card(r, o = {}) {
   const liked = isLiked(r.id);
   return `<article class="rcard" role="button" tabindex="0" data-act="open" data-id="${esc(r.id)}" aria-label="${esc(r.dish)}, ${esc(r.title)}">
     ${cover(r, 'card')}
     <div class="rcard-body">
+      ${r.rank === 1 && r.ways > 1 ? `<span class="best-tag">${ic('crown', 12)} Best way</span>` : ''}
       <div class="rcard-dish">${dietMark(r.diet)}<span>${esc(r.dish)}</span></div>
       <div class="rcard-title">${esc(r.title)}</div>
       <div class="rcard-by">${esc(kitchenName(r))}${r.sample && !r.preview ? ' <span class="tag">Sample</span>' : ''}${o.promo ? ' <span class="tag tag-promo">Promoted</span>' : ''}${o.fresh ? ' <span class="tag">New</span>' : ''}</div>
@@ -912,17 +474,38 @@ function waLink(r) {
   r.steps.slice(0, 8).forEach((s, i) => lines.push(`${i + 1}. ${s}`));
   if (r.steps.length > 8) lines.push('…full method on FoodHub');
   if (r.sell) lines.push('', `Order it: ${inr(r.sell.price)} / ${r.sell.per || 'plate'}${r.sell.area ? ', ' + r.sell.area : ''}`);
+  if (/^https?:$/.test(location.protocol)) lines.push('', 'Full recipe: ' + location.origin + location.pathname + '#recipe-' + r.id);
   return 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n').slice(0, 3500));
 }
 
 /* ---------- views ---------- */
 function vNoData() {
-  if (S.status === 'init') return `<section class="hero"><h1 class="hero-q">Aaj kya banana hai?</h1><p class="hero-sub">Loading the hub…</p></section><section class="sec">${skeletonGrid()}</section>`;
-  return emptyBox('The hub can’t load here', 'Open this page on claude.ai while signed in to see recipes and join in.');
+  if (S.status === 'init') return `<section class="hero"><h1 class="hero-q">Aaj kya banana hai?</h1><p class="hero-sub">Loading FoodHub…</p></section><section class="sec">${skeletonGrid()}</section>`;
+  if (S.status === 'setup') return `<section class="pad stack">
+    <h1 class="h1">Connect FoodHub to Firebase</h1>
+    <p class="lead">One-time setup, about 10 minutes and free. After this, people sign in with Google and everything they post is saved for everyone.</p>
+    <ol class="setup">
+      <li>Open <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">console.firebase.google.com</a> and create a project.</li>
+      <li>In <b>Authentication</b>, open <b>Sign-in method</b> and turn on <b>Google</b>.</li>
+      <li>In Authentication <b>Settings → Authorized domains</b>, add <b>${esc(location.hostname || 'your website’s domain')}</b>.</li>
+      <li>Create a <b>Firestore Database</b> (production mode, a region near you such as asia-south1 Mumbai). In its <b>Rules</b> tab, paste <b>firestore.rules</b> and click Publish.</li>
+      <li>In <b>Project settings → Your apps</b>, add a Web app. Copy its config into <b>config.js</b> and redeploy.</li>
+    </ol>
+    <p class="hint">The full steps are in README.md, next to index.html.</p>
+  </section>`;
+  return emptyBox('FoodHub couldn’t connect', esc(S.loadErr || 'Check your internet connection and reload the page.'), '<button class="btn" data-act="reload">Reload</button>');
 }
 function welcomeCard() {
   const m = S.me && S.members[S.me];
-  if (!S.me || S.readOnly || !S.def.members || (m && m.role) || S.welcomeOff) return '';
+  if (!S.me) {
+    if (S.welcomeOff || !S.authReady) return '';
+    return `<section class="welcome" aria-label="Welcome">
+      <div class="row-between"><h2 class="h2">Welcome to FoodHub</h2><button class="icon-btn sm" data-act="welcome-off" aria-label="Dismiss">${ic('close', 18)}</button></div>
+      <p class="lead">Browse and search freely. Sign in to post recipes, sell your food, like, comment and earn Tadka points.</p>
+      <button class="btn btn-ink" data-act="signin">Continue with Google</button>
+    </section>`;
+  }
+  if (!S.def.members || (m && m.role) || S.welcomeOff) return '';
   return `<section class="welcome" aria-label="Welcome">
     <div class="row-between"><h2 class="h2">Welcome to FoodHub</h2><button class="icon-btn sm" data-act="welcome-off" aria-label="Dismiss">${ic('close', 18)}</button></div>
     <p class="lead">What brings you here? You can switch any time.</p>
@@ -1193,26 +776,27 @@ function dishHint() {
   return n ? `${n} ${plural(n, 'way')} already. Yours is ranked next to ${n === 1 ? 'it' : 'them'} by likes, ratings and cooks.` : 'New dish on FoodHub. Yours starts as the best way.';
 }
 function photoField(dr) {
-  const src = dr.photoPreview || (validAsset(dr.photo) ? '/_blob/' + dr.photo : '');
-  const photoUi = S.assets ? `<label class="photo-pick">${src ? `<img src="${esc(src)}" alt="Your dish">` : `<span>${ic('camera', 28)}Add a photo of your dish</span>`}<input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo="1" aria-label="Choose a photo"></label>
+  const src = dr.photoPreview || photoSrc(dr.photo);
+  const canPhoto = !!S.me && S.status === 'loading';
+  const photoUi = canPhoto ? `<label class="photo-pick">${src ? `<img src="${esc(src)}" alt="Your dish">` : `<span>${ic('camera', 28)}Add a photo of your dish</span>`}<input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo="1" aria-label="Choose a photo"></label>
     ${src ? '<button type="button" class="link small" data-act="photo-rm">Remove photo</button>' : ''}` : '';
   const cur = dr.cover || {p: 0, t: 0};
   const preview = {id: 'draft', dish: dr.dish || 'Your dish', title: dr.title || 'Your version', kitchen: clean(dr.kitchen, 40) || (myMember().kitchen) || 'Your kitchen', sample: true, preview: true, cover: cur, ing: [], st: {likes: 0, made: 0, rated: 0}, mins: clampInt(dr.mins, 1, 1440, 30), level: dr.level, diet: dr.diet, sell: null};
   const labelUi = src ? '' : `<div class="cover-pick" inert>${card(preview)}</div>
     <div class="swatches" role="group" aria-label="Label colour">${PAL.map((p, i) => `<button type="button" class="swatch" style="--sw:${p.bg}" aria-pressed="${cur.p === i}" data-act="cover-p" data-v="${i}" aria-label="${p.name}"></button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Label pattern">${PATS.map((t, i) => `<button type="button" class="chip chip-sm" aria-pressed="${cur.t === i}" data-act="cover-t" data-v="${i}">${PAT_NAMES[i]}</button>`).join('')}</div>`;
-  return `<div class="field"><span>${S.assets ? 'Photo' : 'Cover label'}</span>${photoUi}
-    ${src ? '' : `<span class="hint">${S.assets ? 'No photo? We print a label cover for you. Pick its colour:' : 'Your recipe gets a printed label cover. Pick its colour and pattern:'}</span>`}${labelUi}</div>`;
+  return `<div class="field"><span>${canPhoto ? 'Photo' : 'Cover label'}</span>${photoUi}
+    ${src ? '' : `<span class="hint">${canPhoto ? 'No photo? We print a label cover for you. Pick its colour:' : 'Your recipe gets a printed label cover. Pick its colour and pattern:'}</span>`}${labelUi}</div>`;
 }
 function vPost() {
   const dr = S.draft;
   const m = S.me ? S.members[S.me] : null;
-  const blocked = S.readOnly || !S.me || S.status !== 'loading';
+  const blocked = !S.me || S.status !== 'loading';
   const dishes = [...derive().groups.values()].map(g => g.dish).sort();
   return `<section class="pad stack">
     <h1 class="h1">${S.editing ? 'Edit your recipe' : 'Share your recipe'}</h1>
     <p class="lead">${S.editing ? 'Changes show up for everyone right away.' : `Post your way of making a dish. Every like, comment and “I made this” earns you Tadka. Publishing earns +${PTS.post}.`}</p>
-    ${blocked ? `<div class="note">${S.status !== 'loading' ? 'The hub isn’t connected here, so posting is off.' : S.me ? 'You can browse this hub, but posting needs edit access from the hub’s owner.' : 'Sign in to claude.ai to post recipes.'}</div>` : ''}
+    ${blocked ? `<div class="note">${S.status !== 'loading' ? 'FoodHub isn’t connected yet, so posting is off.' : 'Sign in with Google to post your recipe. <button type="button" class="link" data-act="signin">Sign in</button>'}</div>` : ''}
     <form class="form" data-form="post" novalidate>
       ${m && m.kitchen ? `<p class="hint">Posting as <b>${esc(m.kitchen)}</b>${m.city ? ' · ' + esc(m.city) : ''}. <button type="button" class="link" data-act="profile-edit">Change</button></p>` : `
       <fieldset><legend>Your kitchen</legend>
@@ -1278,8 +862,8 @@ function badgesFor(uid) {
   const sum = f => mine.reduce((a, r) => a + f(r), 0);
   const likesIn = sum(r => r.st.L.filter(x => x.u !== uid).length);
   const madeIn = sum(r => r.st.M.filter(x => x.u !== uid).length);
-  const ordersIn = sum(r => r.st.O.filter(x => x.u !== uid).length);
   const m = S.members[uid] || sanMember({});
+  const ordersIn = new Set(m.sales.map(s => s.o)).size;
   const madeOut = new Set(m.made.filter(x => { const r = d.byId.get(x.r); return r && r.owner !== uid; }).map(x => x.r)).size;
   const commented = new Set(m.comments.filter(c => { const r = d.byId.get(c.r); return r && r.owner !== uid; }).map(c => c.r)).size;
   return [
@@ -1290,7 +874,7 @@ function badgesFor(uid) {
     {k: 'Taste Tester', d: 'Cook 3 recipes by others', have: madeOut, need: 3},
     {k: 'Chatterbox', d: 'Comment on 5 recipes', have: commented, need: 5},
     {k: 'Dukaan Open', d: 'List a dish or kit for sale', have: mine.some(r => r.sell || r.kit) ? 1 : 0, need: 1},
-    {k: 'Pehla Order', d: 'Get your first order', have: ordersIn, need: 1},
+    {k: 'Pehla Order', d: 'Accept your first order', have: ordersIn, need: 1},
     {k: 'Best Way', d: 'Rank #1 for a dish with 2+ ways', have: mine.some(r => r.rank === 1 && r.ways > 1) ? 1 : 0, need: 1}
   ];
 }
@@ -1303,7 +887,7 @@ function leaderboard() {
     const p = pointsFor(uid, since);
     if (p.total > 0 || uid === S.me) rows.push({uid, pts: p.total, lv: levelOf(since ? pointsFor(uid).total : p.total).cur.n, city: (S.members[uid] || {}).city || ''});
   }
-  if (!since && !S.config.hideSamples) {
+  if (!since && S.starters.length) {
     const ks = new Map();
     for (const s of S.starters) { const k = ks.get(s.kitchen) || {sample: s.kitchen, city: s.city, pts: 0}; k.pts += PTS.post + PTS.likeIn * s.base.likes + PTS.madeIn * s.base.made; ks.set(s.kitchen, k); }
     for (const k of ks.values()) rows.push({...k, lv: levelOf(k.pts).cur.n});
@@ -1332,7 +916,8 @@ function vRewards() {
       <div class="wallet-num num">${fmtNum(p.balance)}<small>to spend</small></div>
       ${lv.next ? `<div class="bar" role="progressbar" aria-label="Progress to ${esc(lv.next.n)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.pct}"><span style="width:${lv.pct}%"></span></div><div class="wallet-sub">${fmtNum(lv.next.min - p.total)} more to reach <b>${esc(lv.next.n)}</b></div>` : '<div class="wallet-sub">Top level reached. Legend!</div>'}
       <div class="wallet-cut" aria-hidden="true"></div>
-      <div class="row-between wallet-foot"><span>Earned ${fmtNum(p.total)} · spent ${fmtNum(p.spent)}</span><button class="btn btn-primary btn-sm" data-act="boost-open">${ic('megaphone', 15)} Boost a recipe</button></div>
+      ${S.me ? `<div class="row-between wallet-foot"><span>Earned ${fmtNum(p.total)} · spent ${fmtNum(p.spent)}</span><button class="btn btn-primary btn-sm" data-act="boost-open">${ic('megaphone', 15)} Boost a recipe</button></div>`
+        : `<div class="row-between wallet-foot"><span>Sign in to start earning</span><button class="btn btn-primary btn-sm" data-act="signin">Continue with Google</button></div>`}
     </div>
     <section class="stack" style="gap:8px" aria-label="Leaderboard">
       <div class="sec-title"><h2 class="h2">Leaderboard</h2><div class="seg" role="group" aria-label="Period">${[['week', 'This week'], ['all', 'All time']].map(([k, v]) => `<button aria-pressed="${S.lbTab === k}" data-act="lb-tab" data-v="${k}">${v}</button>`).join('')}</div></div>
@@ -1354,21 +939,18 @@ function profileForm() {
   </form>`;
 }
 function incomingOrders() {
-  const out = [];
-  for (const [uid, m] of Object.entries(S.members)) for (const o of m.orders) if (o.seller && o.seller === S.me && uid !== S.me) out.push({...o, u: uid});
-  return out.sort((a, b) => b.at - a.at);
+  return S.ordersIn.filter(o => o.seller === S.me && o.buyer !== S.me).sort((a, b) => b.at - a.at);
 }
 function orderCard(o, asSeller) {
   const r = derive().byId.get(o.r);
   const st = statusOf(o);
-  const offer = r ? (o.kind === 'kit' ? r.kit : r.sell) : null;
-  const total = offer ? inr(offer.price * o.qty) : '';
-  const who = asSeller ? `${avatar(o.u, 32)}<div class="who"><b>${esc(displayName(o.u))}</b><span>${ago(o.at)}</span></div>` : `${r ? cover(r, 'thumb') : ''}<div class="who"><b>${esc(r ? kitchenName(r) : 'Removed recipe')}</b><span>${ago(o.at)}</span></div>`;
+  const total = o.price ? inr(o.price * o.qty) : '';
+  const who = asSeller ? `${avatar(o.buyer, 32)}<div class="who"><b>${esc(displayName(o.buyer))}</b><span>${ago(o.at)}</span></div>` : `${r ? cover(r, 'thumb') : ''}<div class="who"><b>${esc(r ? kitchenName(r) : 'Removed recipe')}</b><span>${ago(o.at)}</span></div>`;
   const btns = !asSeller ? '' : st === 'sent' ? `<button class="btn btn-sm btn-primary" data-act="ord-status" data-o="${esc(o.id)}" data-s="accepted">Accept</button><button class="btn btn-sm" data-act="ord-status" data-o="${esc(o.id)}" data-s="declined">Decline</button>`
     : st === 'accepted' ? `<button class="btn btn-sm btn-primary" data-act="ord-status" data-o="${esc(o.id)}" data-s="ready">Mark ready</button>`
     : st === 'ready' ? `<button class="btn btn-sm btn-primary" data-act="ord-status" data-o="${esc(o.id)}" data-s="done">Mark delivered</button>` : '';
   return `<div class="order"><div class="order-top">${who}<span class="status ${st}">${STATUS_LABEL[st]}</span></div>
-    <div class="order-body">${o.qty} × ${r ? esc(r.dish) : 'item'}${o.kind === 'kit' ? ' ingredient kit' : ''}${total ? ' · <b>' + total + '</b>' : ''}${o.when ? ' · for ' + esc(o.when) : ''}${o.note ? `<br><q>${esc(o.note)}</q>` : ''}</div>
+    <div class="order-body">${o.qty} × ${esc((r && r.dish) || o.dish || 'item')}${o.kind === 'kit' ? ' ingredient kit' : ''}${total ? ' · <b>' + total + '</b>' : ''}${o.when ? ' · for ' + esc(o.when) : ''}${o.note ? `<br><q>${esc(o.note)}</q>` : ''}</div>
     ${btns ? `<div class="chips">${btns}</div>` : ''}</div>`;
 }
 function activity() {
@@ -1378,16 +960,17 @@ function activity() {
     for (const l of r.st.L) if (l.u !== S.me) ev.push({u: l.u, at: l.at, t: 'liked', r, p: PTS.likeIn});
     for (const c of r.st.C) if (c.u !== S.me) ev.push({u: c.u, at: c.at, t: 'commented on', r, p: PTS.commentIn, x: c.t});
     for (const m of r.st.M) if (m.u !== S.me) ev.push({u: m.u, at: m.at, t: 'made', r, p: PTS.madeIn, x: '★'.repeat(m.s)});
-    for (const o of r.st.O) if (o.u !== S.me) ev.push({u: o.u, at: o.at, t: o.kind === 'kit' ? 'ordered a kit for' : 'ordered', r, p: PTS.orderIn});
   }
+  const sold = new Set(myMember().sales.map(s => s.o));
+  for (const o of incomingOrders()) ev.push({u: o.buyer, at: o.at, t: o.kind === 'kit' ? 'ordered a kit for' : 'ordered', r: d.byId.get(o.r) || {dish: o.dish}, p: sold.has(o.id) ? PTS.orderIn : 0});
   for (const f of (d.followers.get(S.me) || [])) ev.push({u: f.u, at: f.at, t: 'followed your kitchen', p: PTS.follower});
   ev.sort((a, b) => b.at - a.at);
   if (!ev.length) return emptyBox('No activity yet', 'When people like, comment on, cook or order your recipes, it shows up here with the Tadka you earned.');
-  return `<div>${ev.slice(0, 40).map(e => `<div class="ev">${avatar(e.u, 32)}<div><b>${esc(displayName(e.u))}</b> ${e.t}${e.r ? ` <b>${esc(e.r.dish)}</b>` : ''}${e.x ? `<small>${esc(e.x.slice(0, 90))}</small>` : ''}<small>${ago(e.at)}</small></div><span class="plus-pts">+${e.p}</span></div>`).join('')}</div>`;
+  return `<div>${ev.slice(0, 40).map(e => `<div class="ev">${avatar(e.u, 32)}<div><b>${esc(displayName(e.u))}</b> ${e.t}${e.r ? ` <b>${esc(e.r.dish)}</b>` : ''}${e.x ? `<small>${esc(e.x.slice(0, 90))}</small>` : ''}<small>${ago(e.at)}</small></div><span class="plus-pts">${e.p ? '+' + e.p : ''}</span></div>`).join('')}</div>`;
 }
 function vMe() {
   if (S.status !== 'loading') return vNoData();
-  if (!S.me) return emptyBox('Sign in to set up your kitchen', 'Open this page on claude.ai while signed in.');
+  if (!S.me) return S.authReady ? emptyBox('Set up your kitchen', 'Sign in with Google to post recipes, sell your food, follow cooks and earn Tadka points. Browsing and search work without signing in.', '<button class="btn btn-ink" data-act="signin">Continue with Google</button>') : `<div class="pad"><div class="skel" style="height:120px"></div></div>`;
   const d = derive();
   const m = myMember();
   const name = (S.meInfo && S.meInfo.name) || personName(S.me);
@@ -1410,7 +993,7 @@ function vMe() {
     body = rs.length ? `<ul class="list">${rs.map(({x, r}) => `<li class="list-row"><div class="lr-hit" role="button" tabindex="0" data-act="open" data-id="${esc(r.id)}">${cover(r, 'thumb')}<div class="lr-main"><div class="lr-title">${esc(r.dish)}</div><div class="lr-sub">${esc(r.title)} · ${esc(kitchenName(r))}</div><div class="lr-sub" aria-label="You rated it ${x.s} stars">${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)} · ${ago(x.at)}</div></div></div></li>`).join('')}</ul>`
       : emptyBox('You haven’t marked anything as cooked', 'Tap “I made this” on a recipe after you cook it. You earn Tadka and help others find the best way.');
   } else if (S.meTab === 'orders') {
-    const myOrders = [...m.orders].sort((a, b) => b.at - a.at);
+    const myOrders = [...S.ordersOut, ...S.demoOrders].sort((a, b) => b.at - a.at);
     body = `<div class="stack" style="gap:14px">
       ${mine.some(r => r.sell || r.kit) || inc.length ? `<div class="stack" style="gap:10px"><h3 class="h2" style="font-size:19px">Orders for your kitchen</h3>${inc.length ? `<div class="orders">${inc.map(o => orderCard(o, true)).join('')}</div>` : '<p class="hint">No orders yet. Share your recipe link on WhatsApp to get the first one.</p>'}</div>` : ''}
       <div class="stack" style="gap:10px"><h3 class="h2" style="font-size:19px">Your orders</h3>${myOrders.length ? `<div class="orders">${myOrders.map(o => orderCard(o, false)).join('')}</div>` : '<p class="hint">Dishes and kits you order from cooks show up here.</p>'}</div>
@@ -1430,11 +1013,12 @@ function vMe() {
     <div class="stats4"><div><b>${mine.length}</b><span>Recipes</span></div><div><b>${fmtNum(likesIn)}</b><span>Likes</span></div><div><b>${fmtNum(madeIn)}</b><span>Cooked by others</span></div><div><b>${fmtNum(followers)}</b><span>Followers</span></div></div>
     <div class="chips scroll-x" role="group" aria-label="Show">${ME_TABS.map(([k, v]) => `<button class="chip" aria-pressed="${S.meTab === k}" data-act="me-tab" data-v="${k}">${v}${k === 'orders' && waiting ? ` <span class="dot">${waiting}</span>` : ''}</button>`).join('')}</div>
     <div>${body}</div>
-    ${S.isOwner ? `<fieldset><legend>Hub settings (only you see this)</legend>
-      <label class="toggle"><input type="checkbox" id="samples-on" data-setting="samples" ${S.config.hideSamples ? '' : 'checked'}> <span>Show the sample kitchens and recipes</span></label>
-      <p class="hint">Samples are marked “Sample” everywhere. Turn them off once real cooks have posted enough.</p>
-      <p class="hint">People you share this page with can browse and search. To post, like, comment and order they need edit access to the page, which you choose when you share it.</p>
+    ${S.isOwner ? '<p class="note"><b>You’re a FoodHub admin.</b> You can remove any comment or recipe from its page. Sample recipes are switched on or off with showSamples in config.js.</p>' : ''}
+    ${!ADMIN_UIDS.length ? `<fieldset><legend>Hub owner setup</legend>
+      <p class="hint">To become the admin who can remove spam, copy your user ID into <b>adminUids</b> in config.js and into <b>isAdmin()</b> in firestore.rules, then redeploy and publish the rules. This box disappears once an admin is set.</p>
+      <div class="uid-row"><code class="uid">${esc(S.me)}</code><button class="btn btn-sm" data-act="copy-uid">${ic('copy', 15)} Copy</button></div>
     </fieldset>` : ''}
+    <div><button class="link small" data-act="signout">Sign out</button></div>
   </section>`;
 }
 
@@ -1462,7 +1046,7 @@ function vModal() {
         <div class="stepper" role="group" aria-label="Quantity"><button data-act="ord-qty" data-d="-1" aria-label="One less">${ic('minus', 16)}</button><span class="num">${mo.qty}</span><button data-act="ord-qty" data-d="1" aria-label="One more">${ic('plus', 16)}</button></div></div>
       <label class="field"><span>When do you need it?</span><input id="m-when" type="text" maxlength="60" placeholder="e.g. Sunday lunch" value="${esc(mo.when || '')}" data-bind="modal.when"></label>
       <label class="field"><span>Delivery or pickup details${r.sample ? '' : ' *'}</span><textarea id="m-note" maxlength="300" rows="2" placeholder="Area, landmark, how the cook can reach you" data-bind="modal.note">${esc(mo.note || '')}</textarea></label>
-      <p class="hint">${r.sample ? 'This is a sample kitchen, so the order is only a demo.' : 'There’s no online payment here: you pay the cook directly. Members of this hub can see order details, so share only what you’re comfortable with.'}</p>
+      <p class="hint">${r.sample ? 'This is a sample kitchen, so the order is only a demo.' : 'There’s no online payment here: you pay the cook directly. Only you and the cook can see this order.'}</p>
       <div class="err" role="alert">${esc(mo.err || '')}</div>
       <button class="btn btn-primary btn-block" data-act="ord-send">Send order request · ${inr(offer.price * mo.qty)}</button>`);
   }
@@ -1476,6 +1060,10 @@ function vModal() {
       <div class="err" role="alert">${esc(mo.err || '')}</div>
       <button class="btn btn-primary btn-block" data-act="boost-go"${mine.length ? '' : ' disabled'}>Boost for ${BOOST.cost} Tadka</button>`);
   }
+  if (mo.type === 'signin') return wrap(`${head('Join FoodHub')}
+      <p>Sign in to like, comment, post your recipes, take orders and earn Tadka points.</p>
+      <button class="btn btn-ink btn-block" data-act="signin">Continue with Google</button>
+      <p class="hint">Your Google name and photo appear on your recipes and comments. Your email is never shown.</p>`);
   if (mo.type === 'confirm') return wrap(`${head(esc(mo.title))}<p>${esc(mo.body)}</p><div class="form-actions"><button class="btn" data-act="modal-close">Cancel</button><button class="btn btn-ink btn-block" data-act="confirm-yes">${esc(mo.yes)}</button></div>`);
   if (mo.type === 'copy') return wrap(`${head('Copy this')}<p class="hint">Copying isn’t allowed here. Select the text and copy it yourself.</p><textarea id="m-copy" rows="8" readonly>${esc(mo.text)}</textarea>`);
   return '';
@@ -1526,10 +1114,11 @@ function render() {
   const p = S.me && S.status === 'loading' ? pointsFor(S.me) : null;
   swap($('#top'), 'top', `<button class="brand" data-act="tab" data-tab="home" aria-label="FoodHub home">Food<span>Hub</span></button><span class="top-sp"></span>
     <button class="tadka-pill" data-act="tab" data-tab="rewards" aria-label="Tadka points: ${p ? p.balance : 0}">${ic('flame', 17, true)}<span class="num">${p ? fmtNum(p.balance) : '0'}</span></button>
-    <button class="me-btn" data-act="tab" data-tab="me" aria-label="Your kitchen">${S.me ? avatar(S.me, 32) : initialAv('?', 32, 3)}</button>`);
+    ${S.me ? `<button class="me-btn" data-act="tab" data-tab="me" aria-label="Your kitchen">${avatar(S.me, 32)}</button>`
+      : S.status === 'loading' && S.authReady ? '<button class="btn btn-sm btn-ink" data-act="signin">Sign in</button>' : ''}`);
   let banner = '';
-  if (S.slow) banner = 'Can’t reach the hub right now. What you see may be out of date.';
-  else if (S.status === 'loading' && S.readOnly) banner = S.me ? 'You’re browsing. To post, like or comment, ask the hub’s owner for edit access.' : 'Sign in to claude.ai to post, like and comment.';
+  if (S.dbErr) banner = S.dbErr;
+  else if (S.slow) banner = 'Can’t reach FoodHub right now. What you see may be out of date.';
   swap($('#banner'), 'banner', banner ? `<div class="banner" role="status">${esc(banner)}</div>` : '');
   // main
   const main = $('#main');
@@ -1563,7 +1152,6 @@ function render() {
   cook.hidden = !ch;
   swap(cook, 'cook', ch);
   restoreFocus(keep);
-  resolveNames();
 }
 function refreshLive(which) {
   const el = document.getElementById(which);
@@ -1575,12 +1163,17 @@ function refreshLive(which) {
 
 /* ---------- writing (each person writes only their own documents) ---------- */
 function canAct() {
-  if (S.status !== 'loading' || !S.db) { toast('The hub isn’t connected here.'); return false; }
-  if (!S.me) { toast('Sign in to claude.ai to join in.'); return false; }
-  if (S.readOnly) { toast('You can browse, but posting and reacting need edit access from the hub’s owner.'); return false; }
-  if (!(S.def.members && S.def.kitchens)) { toast('Still loading the hub. Try again in a moment.'); return false; }
+  if (S.status !== 'loading' || !S.db) { toast('FoodHub isn’t connected yet.'); return false; }
+  if (!S.me) { S.modal = {type: 'signin'}; scheduleRender(); return false; }
+  if (!(S.def.members && S.def.kitchens)) { toast('Still loading. Try again in a moment.'); return false; }
   return true;
 }
+const writeMsg = e => {
+  const c = e && e.code;
+  return c === 'permission_denied' ? 'Not allowed. Sign in again, and check that the rules from firestore.rules are published.'
+    : c === 'resource_exhausted' ? 'FoodHub hit today’s free database limit. Try again tomorrow.'
+    : 'Couldn’t save that. Check your connection and try again.';
+};
 function payloadOf(coll) {
   return coll === 'members' ? {...S.members[S.me], v: 1} : {recipes: S.kitchens[S.me].recipes.map(storeRecipe)};
 }
@@ -1612,11 +1205,7 @@ function writeFailed(coll, err) {
   const code = err && err.code;
   const store = coll === 'members' ? S.members : S.kitchens;
   if (serverMine[coll]) store[S.me] = serverMine[coll]; else delete store[S.me];
-  if (code === 'invalid_argument' && S.canWrite !== true) { S.readOnly = true; toast('You can browse, but posting and reacting need edit access from the hub’s owner.'); }
-  else if (code === 'quota_exceeded') toast('The hub is out of space. The owner needs to clear old data.');
-  else if (code === 'resource_exhausted') toast('Too many actions at once. Wait a few seconds and try again.');
-  else if (code === 'revoked') { S.readOnly = true; toast('Your access to this hub changed.'); }
-  else toast('Couldn’t save that. Check your connection and try again.');
+  toast(writeMsg(err));
   bump();
 }
 function writeSaves(ids) {
@@ -1630,18 +1219,56 @@ function writeSaves(ids) {
 function uploadMsg(e) {
   const c = e && e.code;
   return c === 'too_large' ? 'That photo is too big. Try a smaller one.' : c === 'unsupported_type' ? 'Use a JPG, PNG or WebP photo.'
-    : c === 'quota_or_state' ? 'Photo storage for this hub is full. Publish without a photo.' : c === 'rate_limited' ? 'Too many uploads. Wait a minute and try again.'
+    : c === 'permission_denied' ? 'Photo upload was refused. Check that the rules from firestore.rules are published.'
     : 'Couldn’t upload the photo. Try again, or publish without it.';
 }
+/* Photos are shrunk to a small JPEG and kept in Firestore itself, so the free Spark plan is enough (no Cloud Storage bucket needed). */
 async function compressImage(file) {
-  let bmp = null;
-  try { bmp = await createImageBitmap(file); } catch (e) { return file; }
-  const s = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
-  const c = document.createElement('canvas');
-  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  return await new Promise(res => c.toBlob(b => res(b || file), 'image/jpeg', 0.82));
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch (e) { throw {code: 'unsupported_type'}; }
+  for (const [max, q] of [[1080, 0.75], [900, 0.68], [720, 0.6], [560, 0.55]]) {
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b = await new Promise(res => c.toBlob(res, 'image/jpeg', q));
+    if (b && b.size < 640000) return b;
+  }
+  throw {code: 'too_large'};
 }
+const DATA_IMG = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const PHOTO = new Map();
+function dataUrlToBlob(u) {
+  const bin = atob(u.slice(u.indexOf(',') + 1));
+  const a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return new Blob([a], {type: u.slice(5, u.indexOf(';'))});
+}
+const blobToDataUrl = b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(b); });
+function photoSrc(id) {
+  id = validAsset(id);
+  if (!id) return '';
+  const v = PHOTO.get(id);
+  if (typeof v === 'string' && v.startsWith('blob:')) return v;
+  if (v === undefined && S.db) {
+    PHOTO.set(id, 'loading');
+    S.db.doc('photos/' + id).get().then(s => {
+      const d = s.exists ? s.data() : null;
+      if (d && typeof d.data === 'string' && DATA_IMG.test(d.data)) { PHOTO.set(id, URL.createObjectURL(dataUrlToBlob(d.data))); bump(); }
+      else PHOTO.set(id, 'missing');
+    }).catch(() => PHOTO.set(id, 'missing'));
+  }
+  return '';
+}
+async function uploadPhoto(blob) {
+  const data = await blobToDataUrl(blob);
+  if (!DATA_IMG.test(data) || data.length > 900000) throw {code: 'too_large'};
+  const id = newId('p');
+  await S.db.doc('photos/' + id).set({owner: S.me, data, at: now()});
+  PHOTO.set(id, URL.createObjectURL(blob));
+  return id;
+}
+function deletePhoto(id) { if (validAsset(id) && S.db) S.db.doc('photos/' + id).delete().catch(() => {}); }
 
 /* ---------- navigation ---------- */
 function go(tab) {
@@ -1785,20 +1412,33 @@ const ACT = {
   'ord-send': () => {
     const mo = S.modal; if (!mo || !canAct()) return;
     const r = derive().byId.get(mo.id); if (!r) return;
-    if (!r.sample && !clean(mo.note, 300)) { mo.err = 'Add delivery or pickup details so the cook can reach you.'; scheduleRender(); return; }
-    const order = {id: newId('o'), r: r.id, kind: mo.kind, seller: r.owner || null, qty: mo.qty, when: clean(mo.when, 60), note: String(mo.note || '').trim().slice(0, 300), at: now()};
-    if (saveMine('members', {orders: [...myMember().orders, order]})) {
-      S.modal = null;
-      toast(r.sample ? 'Demo order saved. See it in Me → Orders.' : `Order request sent to ${kitchenName(r)}. They’ll confirm it here.`);
-      scheduleRender();
+    const offer = mo.kind === 'kit' ? r.kit : r.sell; if (!offer) return;
+    const base = {r: r.id, dish: r.dish, title: r.title, kind: mo.kind, qty: mo.qty, price: offer.price, when: clean(mo.when, 60), note: String(mo.note || '').trim().slice(0, 300), at: now(), status: 'sent', statusAt: now()};
+    if (r.sample) {
+      S.demoOrders.push({...base, id: newId('o'), buyer: S.me, seller: '', demo: true});
+      S.modal = null; toast('Demo order saved. See it in Me → Orders.'); scheduleRender(); return;
     }
+    if (r.owner === S.me) { mo.err = 'This is your own dish.'; scheduleRender(); return; }
+    if (!base.note) { mo.err = 'Add delivery or pickup details so the cook can reach you.'; scheduleRender(); return; }
+    const id = newId('o');
+    S.modal = null; scheduleRender();
+    S.db.doc('orders/' + id).set({...base, buyer: S.me, seller: r.owner})
+      .then(() => toast(`Order request sent to ${kitchenName(r)}. They’ll confirm it here.`), e => toast(writeMsg(e)));
   },
   'ord-status': el => {
-    if (!canAct() || !STATUSES.includes(el.dataset.s)) return;
-    const st = myMember().status.filter(x => x.o !== el.dataset.o);
-    st.push({o: el.dataset.o, s: el.dataset.s, at: now()});
-    if (saveMine('members', {status: st})) toast(el.dataset.s === 'declined' ? 'Order declined' : 'Order updated');
+    const s = el.dataset.s, id = el.dataset.o;
+    if (!canAct() || !STATUSES.includes(s)) return;
+    const o = S.ordersIn.find(x => x.id === id); if (!o) return;
+    const before = o.status;
+    o.status = s; bump();
+    S.db.doc('orders/' + id).update({status: s, statusAt: now()})
+      .then(() => toast(s === 'declined' ? 'Order declined' : s === 'accepted' ? `Order accepted · +${PTS.orderIn} Tadka` : 'Order updated'), e => { o.status = before; bump(); toast(writeMsg(e)); });
+    if (s === 'accepted' && !myMember().sales.some(x => x.o === id)) saveMine('members', {sales: [...myMember().sales, {o: id, at: now()}]});
   },
+  'signin': () => signIn(),
+  'signout': () => askConfirm('Sign out of FoodHub?', 'You can still browse and search. Sign in again any time.', 'Sign out', signOutNow),
+  'copy-uid': () => { if (S.me) copyText(S.me, 'User ID copied'); },
+  'reload': () => location.reload(),
   'boost-open': () => { if (!canAct()) return; S.modal = {type: 'boost', id: null}; scheduleRender(); },
   'boost-go': () => {
     const mo = S.modal; if (!mo || !canAct()) return;
@@ -1846,7 +1486,7 @@ const ACT = {
     askConfirm('Delete this recipe?', 'Its likes, comments and ratings stop showing. This can’t be undone.', 'Delete', () => {
       const r = myKitchen().recipes.find(x => x.id === id);
       if (saveMine('kitchens', {recipes: myKitchen().recipes.filter(x => x.id !== id).map(storeRecipe)})) {
-        if (r && r.photo && S.assets) S.assets.delete(r.photo).catch(() => {});
+        if (r && r.photo) deletePhoto(r.photo);
         if (S.open === id) closeRecipe();
         toast('Recipe deleted');
       }
@@ -1917,8 +1557,8 @@ async function submitPost() {
   if (dr.kitOn) { const p = clampInt(dr.kit.price, 0, 100000, 0); if (!p) return fail('Add a price for the kit, or turn it off.'); kit = {price: p, has: clean(dr.kit.has, 100) || 'Ingredient kit'}; }
   S.formErr = ''; S.busy = true; scheduleRender();
   let photo = validAsset(dr.photo);
-  if (dr.photoBlob && S.assets) {
-    try { const res = await S.assets.upload(dr.photoBlob, {type: dr.photoBlob.type || 'image/jpeg'}); photo = validAsset(res && res.id); }
+  if (dr.photoBlob) {
+    try { photo = validAsset(await uploadPhoto(dr.photoBlob)); }
     catch (e) { return fail(uploadMsg(e)); }
   }
   const id = S.editing || newId('r');
@@ -1932,7 +1572,7 @@ async function submitPost() {
   const ok = saveMine('kitchens', {recipes: [...myKitchen().recipes.filter(r => r.id !== id).map(storeRecipe), rec]});
   S.busy = false;
   if (!ok) { scheduleRender(); return; }
-  if (old && old.photo && old.photo !== rec.photo && S.assets) S.assets.delete(old.photo).catch(() => {});
+  if (old && old.photo && old.photo !== rec.photo) deletePhoto(old.photo);
   if (dr.photoPreview) URL.revokeObjectURL(dr.photoPreview);
   const wasEdit = !!S.editing;
   S.editing = null; S.draft = newDraft(); S.formErr = '';
@@ -1988,7 +1628,6 @@ function bindEvents() {
     const el = e.target;
     if (el.dataset.check) { setPath(S, el.dataset.check, el.checked); scheduleRender(); return; }
     if (el.dataset.photo) { handlePhoto(el); return; }
-    if (el.dataset.setting === 'samples') { setSamples(el.checked); return; }
     if (el.name === 'boost' && S.modal) { S.modal.id = el.value; S.modal.err = ''; scheduleRender(); return; }
     if (el.tagName === 'SELECT' && el.dataset.bind) { setPath(S, el.dataset.bind, el.value); last.main = ''; }
   });
@@ -2000,6 +1639,12 @@ function bindEvents() {
   document.addEventListener('error', e => {
     const t = e.target;
     if (t && t.tagName === 'IMG' && t.dataset.fb) { const c = t.closest('.cover'); if (c) c.classList.remove('photo'); t.remove(); }
+    if (t && t.tagName === 'IMG' && t.dataset.av != null) {
+      BAD_AV.add(t.getAttribute('src'));
+      const uid = t.dataset.av, size = t.width || 32;
+      t.insertAdjacentHTML('afterend', initialAv(displayName(uid), size, hashStr(uid || '')));
+      t.remove();
+    }
   }, true);
   window.addEventListener('hashchange', applyHash);
 }
@@ -2012,99 +1657,184 @@ async function handlePhoto(input) {
     if (S.draft.photoPreview) URL.revokeObjectURL(S.draft.photoPreview);
     S.draft.photoBlob = blob; S.draft.photoPreview = URL.createObjectURL(blob);
     scheduleRender();
-  } catch (e) { toast('Couldn’t read that photo. Try another.'); }
-}
-async function setSamples(show) {
-  if (!S.isOwner || !S.db) return;
-  try { await S.db.doc('config/hub').set({hideSamples: !show, at: now()}); toast(show ? 'Sample recipes are showing' : 'Sample recipes are hidden'); }
-  catch (e) { toast('Couldn’t change that setting.'); scheduleRender(); }
+  } catch (e) { toast(uploadMsg(e)); }
 }
 
-/* ---------- connecting to the shared store ---------- */
+/* ---------- Firebase: Google sign-in + Firestore ---------- */
+let FB = null;
+const unsubs = {saves: null, ordIn: null, ordOut: null};
+function mapErr(e) {
+  const c = (e && e.code) || '';
+  const code = c === 'permission-denied' || c === 'unauthenticated' ? 'permission_denied'
+    : c === 'resource-exhausted' ? 'resource_exhausted'
+    : c === 'invalid-argument' ? 'invalid_argument'
+    : c === 'not-found' || c === 'failed-precondition' ? 'not_found' : 'unavailable';
+  return {code, message: (e && e.message) || ''};
+}
+/* A small wrapper so the rest of the app talks to Firestore through get / set / update / delete / onSnapshot. */
+function makeDb(F, fs) {
+  const wrapDoc = s => ({id: s.id, exists: s.exists(), data: () => s.data(), metadata: s.metadata});
+  const fail = e => { throw mapErr(e); };
+  const ref = path => ({
+    id: path.split('/').pop(), path,
+    get: () => F.getDoc(F.doc(fs, path)).then(wrapDoc, fail),
+    set: data => F.setDoc(F.doc(fs, path), data).catch(fail),
+    update: data => F.updateDoc(F.doc(fs, path), data).catch(fail),
+    delete: () => F.deleteDoc(F.doc(fs, path)).catch(fail),
+    onSnapshot: (next, err) => F.onSnapshot(F.doc(fs, path), s => next(wrapDoc(s)), e => { if (err) err(mapErr(e)); })
+  });
+  const coll = (path, cons) => ({
+    path,
+    doc: id => ref(path + '/' + id),
+    where: (field, op, value) => coll(path, [...cons, F.where(field, op, value)]),
+    onSnapshot: (next, err) => F.onSnapshot(cons.length ? F.query(F.collection(fs, path), ...cons) : F.collection(fs, path),
+      qs => next({docs: qs.docs.map(wrapDoc), size: qs.size, empty: qs.empty, metadata: qs.metadata}), e => { if (err) err(mapErr(e)); })
+  });
+  return {doc: ref, collection: path => coll(path, [])};
+}
+async function loadFirebase() {
+  const base = 'https://www.gstatic.com/firebasejs/' + FB_VER + '/';
+  const [appM, A, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+  const app = appM.initializeApp(CFG.firebase);
+  const auth = A.getAuth(app);
+  const fs = F.getFirestore(app);
+  return {A, auth, db: makeDb(F, fs)};
+}
+function authMsg(e) {
+  const c = (e && e.code) || '';
+  return c === 'auth/unauthorized-domain' ? `Google sign-in isn’t allowed on ${location.hostname} yet. Add it in Firebase → Authentication → Settings → Authorized domains.`
+    : c === 'auth/operation-not-allowed' ? 'Google sign-in is switched off. Turn it on in Firebase → Authentication → Sign-in method.'
+    : c === 'auth/network-request-failed' ? 'No internet connection. Try again.'
+    : c === 'auth/too-many-requests' ? 'Too many tries. Wait a minute and try again.'
+    : `Google sign-in didn’t work${c ? ' (' + c + ')' : ''}. Try again.`;
+}
+async function signIn() {
+  if (!FB) { toast('FoodHub isn’t connected yet.'); return; }
+  const provider = new FB.A.GoogleAuthProvider();
+  provider.setCustomParameters({prompt: 'select_account'});
+  try {
+    await FB.A.signInWithPopup(FB.auth, provider);
+  } catch (e) {
+    const c = (e && e.code) || '';
+    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') {
+      try { await FB.A.signInWithRedirect(FB.auth, provider); } catch (e2) { toast(authMsg(e2)); }
+    } else if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') toast(authMsg(e));
+  }
+}
+async function signOutNow() {
+  if (!FB) return;
+  try { await FB.A.signOut(FB.auth); toast('Signed out'); } catch (e) { toast('Couldn’t sign out. Try again.'); }
+}
+function subscribeMine() {
+  for (const k of Object.keys(unsubs)) { if (unsubs[k]) { try { unsubs[k](); } catch (e) { /* already closed */ } unsubs[k] = null; } }
+  S.saves = []; S.ordersIn = []; S.ordersOut = []; S.demoOrders = [];
+  if (!S.me || !S.db) return;
+  const uid = S.me;
+  unsubs.saves = S.db.doc('data/users/' + uid + '/saves').onSnapshot(d => {
+    if (!pending.saves) S.saves = d.exists ? arr((d.data() || {}).ids).filter(x => typeof x === 'string' && RID.test(x)) : [];
+    bump();
+  }, () => {});
+  unsubs.ordIn = S.db.collection('orders').where('seller', '==', uid).onSnapshot(qs => {
+    S.ordersIn = qs.docs.map(d => sanOrder(d.id, d.data())).filter(Boolean); bump();
+  }, () => {});
+  unsubs.ordOut = S.db.collection('orders').where('buyer', '==', uid).onSnapshot(qs => {
+    S.ordersOut = qs.docs.map(d => sanOrder(d.id, d.data())).filter(Boolean); bump();
+  }, () => {});
+}
+function onAuth(u) {
+  const uid = u ? u.uid : null;
+  const changed = uid !== S.me;
+  S.me = uid;
+  S.meInfo = u ? {name: u.displayName || '', photo: u.photoURL || ''} : null;
+  S.isOwner = !!uid && ADMIN_UIDS.includes(uid);
+  S.readOnly = !uid;
+  S.authReady = true;
+  if (changed) {
+    exists.members = !!(uid && S.members[uid]); exists.kitchens = !!(uid && S.kitchens[uid]);
+    serverMine.members = (uid && S.members[uid]) || null; serverMine.kitchens = (uid && S.kitchens[uid]) || null;
+    S.profileSynced = false; S.pf = null;
+    subscribeMine();
+  }
+  if (uid && S.modal && S.modal.type === 'signin') { S.modal = null; toast(`Welcome${S.meInfo.name ? ', ' + S.meInfo.name.split(' ')[0] : ''}!`); }
+  syncProfile();
+  bump();
+}
+/* Keep the public name and photo on the member's profile in step with their Google account. */
+function syncProfile() {
+  if (!S.me || S.profileSynced || !(S.def.members && S.def.kitchens)) return;
+  S.profileSynced = true;
+  const m = S.members[S.me];
+  const name = clean(S.meInfo && S.meInfo.name, 60), photo = safePhotoUrl(S.meInfo && S.meInfo.photo);
+  if (!m || m.name !== name || m.photo !== photo) saveMine('members', {name, photo});
+}
 function markLoaded(k, snap) {
   S.loaded[k] = true;
   if (!snap || !snap.metadata || !snap.metadata.fromCache) S.def[k] = true;
-  if (S.def.starter && S.def.members && S.def.kitchens) { S.slow = false; clearTimeout(S.slowTimer); }
+  if (S.def.members && S.def.kitchens) { S.slow = false; clearTimeout(S.slowTimer); syncProfile(); }
 }
 function subscribe() {
   const db = S.db;
-  S.slowTimer = setTimeout(() => { if (!(S.def.starter && S.def.members && S.def.kitchens)) { S.slow = true; scheduleRender(); } }, 10000);
+  S.slowTimer = setTimeout(() => { if (!(S.def.members && S.def.kitchens)) { S.slow = true; scheduleRender(); } }, 10000);
   const onErr = k => e => {
     S.loaded[k] = true;
-    if (k === 'starter' || k === 'members' || k === 'kitchens') { S.slow = true; clearTimeout(S.slowTimer); }
-    if (e && e.code === 'revoked') S.readOnly = true;
+    clearTimeout(S.slowTimer);
+    S.dbErr = e && e.code === 'permission_denied' ? 'The database refused access. Publish the rules from firestore.rules in Firebase → Firestore → Rules.'
+      : e && e.code === 'not_found' ? 'Firestore isn’t set up yet. Create it in the Firebase console → Firestore Database.'
+      : 'Can’t reach the FoodHub database right now. Check your connection.';
     bump();
   };
-  try {
-    db.collection('starter').onSnapshot(snap => {
-      S.starters = snap.docs.filter(d => d.exists).map(d => sanRecipe({...d.data(), id: d.id}, true)).filter(Boolean);
-      markLoaded('starter', snap); bump();
-    }, onErr('starter'));
-    db.collection('members').onSnapshot(snap => {
-      const next = {};
-      for (const d of snap.docs) if (d.exists) next[d.id] = sanMember(d.data());
-      if (S.me) {
-        if (next[S.me]) exists.members = true;
-        serverMine.members = next[S.me] || null;
-        if (pending.members > 0 && S.members[S.me]) next[S.me] = S.members[S.me];
-      }
-      S.members = next; markLoaded('members', snap); bump();
-    }, onErr('members'));
-    db.collection('kitchens').onSnapshot(snap => {
-      const next = {};
-      for (const d of snap.docs) if (d.exists) next[d.id] = sanKitchen(d.data());
-      if (S.me) {
-        if (next[S.me]) exists.kitchens = true;
-        serverMine.kitchens = next[S.me] || null;
-        if (pending.kitchens > 0 && S.kitchens[S.me]) next[S.me] = S.kitchens[S.me];
-      }
-      S.kitchens = next; markLoaded('kitchens', snap); bump();
-    }, onErr('kitchens'));
-    db.doc('config/hub').onSnapshot(d => { S.config = d.exists ? (d.data() || {}) : {}; markLoaded('config', d); bump(); }, onErr('config'));
-    if (S.me) db.doc('data/users/' + S.me + '/saves').onSnapshot(d => {
-      if (!pending.saves) S.saves = d.exists ? arr((d.data() || {}).ids).filter(x => typeof x === 'string' && RID.test(x)) : [];
-      markLoaded('saves', d); bump();
-    }, onErr('saves'));
-  } catch (e) { S.slow = true; bump(); }
+  db.collection('members').onSnapshot(snap => {
+    const next = {};
+    for (const d of snap.docs) if (d.exists) next[d.id] = sanMember(d.data());
+    if (S.me) {
+      if (next[S.me]) exists.members = true;
+      serverMine.members = next[S.me] || null;
+      if (pending.members > 0 && S.members[S.me]) next[S.me] = S.members[S.me];
+    }
+    S.members = next; S.dbErr = ''; markLoaded('members', snap); bump();
+  }, onErr('members'));
+  db.collection('kitchens').onSnapshot(snap => {
+    const next = {};
+    for (const d of snap.docs) if (d.exists) next[d.id] = sanKitchen(d.data());
+    if (S.me) {
+      if (next[S.me]) exists.kitchens = true;
+      serverMine.kitchens = next[S.me] || null;
+      if (pending.kitchens > 0 && S.kitchens[S.me]) next[S.me] = S.kitchens[S.me];
+    }
+    S.kitchens = next; S.dbErr = ''; markLoaded('kitchens', snap); bump();
+  }, onErr('kitchens'));
 }
 async function connect() {
-  for (let i = 0; i < 30 && !(window.claude && typeof window.claude.use === 'function'); i++) await sleep(100);
-  const c = window.claude;
-  const use = n => { try { return Promise.resolve(c.use(n)).catch(() => null); } catch (e) { return Promise.resolve(null); } };
-  if (!c || typeof c.use !== 'function') { S.status = 'none'; scheduleRender(); return; }
-  const [db, user, assets] = await Promise.all([use('db'), use('user'), use('assets')]);
-  S.db = db; S.user = user; S.assets = assets;
-  if (user) {
-    try { const me = await user.me(); S.me = (me && me.id) || null; S.meInfo = me; S.isOwner = !!(me && me.isOwner); } catch (e) { S.me = null; }
-    try { S.canWrite = await user.can('data.write'); } catch (e) { S.canWrite = null; }
+  try {
+    if (SHOW_SAMPLES) {
+      const res = await fetch('seed.json', { cache: 'no-cache' });
+      S.starters = res.ok ? arr(await res.json()).map(x => sanRecipe(x, true)).filter(Boolean) : [];
+    } else S.starters = [];
+  } catch (e) { S.starters = []; }
+  S.loaded.starter = S.def.starter = true;
+  if (!configured()) { S.status = 'setup'; bump(); return; }
+  try { FB = await loadFirebase(); }
+  catch (e) {
+    S.status = 'none';
+    S.loadErr = e && /api-key/.test(e.code || '') ? 'The Firebase apiKey in config.js isn’t valid. Copy the web app config again from Firebase → Project settings.'
+      : 'Couldn’t load Firebase. Check your internet connection, or allow this site in your ad blocker.';
+    bump(); return;
   }
-  if (!db) { S.status = 'none'; scheduleRender(); return; }
+  S.db = FB.db;
   S.status = 'loading';
-  if (!S.me || S.canWrite === false) S.readOnly = true;
   subscribe();
+  FB.A.onAuthStateChanged(FB.auth, onAuth);
+  FB.A.getRedirectResult(FB.auth).catch(e => { if (e && e.code) toast(authMsg(e)); });
   bump();
 }
 
 /* ---------- boot ---------- */
-function hotState() { return {tab: S.tab, open: S.open, q: S.q, mode: S.mode, have: S.have, feedCat: S.feedCat, editing: S.editing, draft: {...S.draft, photoBlob: null, photoPreview: ''}}; }
-function start(hot) {
-  const h = hot && typeof hot === 'object' ? hot : {};
-  if (TABS.includes(h.tab)) S.tab = h.tab;
-  if (typeof h.q === 'string') S.q = h.q;
-  if (h.mode === 'ing') S.mode = 'ing';
-  if (Array.isArray(h.have)) S.have = h.have.filter(x => typeof x === 'string').slice(0, 20);
-  if (typeof h.feedCat === 'string') S.feedCat = h.feedCat;
-  if (h.draft && typeof h.draft === 'object' && Array.isArray(h.draft.ing) && Array.isArray(h.draft.steps)) { S.draft = {...newDraft(), ...h.draft, photoBlob: null, photoPreview: ''}; if (typeof h.editing === 'string') S.editing = h.editing; }
+function start() {
   bindEvents();
   applyHash();
   render();
-  try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(hotState); } catch (e) { /* ignore */ }
   connect();
   setInterval(() => { if (!document.hidden) bump(); }, 60000);
 }
-const hot = window.claude && window.claude.hot;
-if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
+start();
 })();
-</script>
-</body>
-</html>

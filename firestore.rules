@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// FoodHub security rules.
+// Paste this whole file into Firebase console → Firestore Database → Rules, then click Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Hub admins can remove any comment or recipe.
+    // Replace PASTE_YOUR_USER_ID with your user ID from the FoodHub Me tab (same as adminUids in config.js).
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ['PASTE_YOUR_USER_ID'];
+    }
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Public profile and activity: name, photo, kitchen, likes, comments, ratings, follows, boosts.
+    // Everyone can read. Each person can write only their own document.
+    match /members/{uid} {
+      allow read: if true;
+      allow create, update: if (isMe(uid)
+          && request.resource.data.keys().hasOnly(['v', 'joined', 'role', 'kitchen', 'city', 'bio', 'name', 'photo',
+                                                  'likes', 'comments', 'made', 'follows', 'boosts', 'sales']))
+        || isAdmin();
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    // Each cook's recipes, in one document per cook.
+    match /kitchens/{uid} {
+      allow read: if true;
+      allow create, update: if (isMe(uid)
+          && request.resource.data.keys().hasOnly(['v', 'joined', 'recipes'])
+          && request.resource.data.recipes is list
+          && request.resource.data.recipes.size() <= 200)
+        || isAdmin();
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    // Dish photos, shrunk and stored here so the free Spark plan is enough.
+    match /photos/{id} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 950000;
+      allow delete: if signedIn() && (resource.data.owner == request.auth.uid || isAdmin());
+    }
+
+    // Orders are private: only the buyer and the cook can see them.
+    match /orders/{id} {
+      allow read: if signedIn()
+        && (resource.data.buyer == request.auth.uid || resource.data.seller == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['buyer', 'seller', 'r', 'dish', 'title', 'kind', 'qty', 'price',
+                                                'when', 'note', 'at', 'status', 'statusAt'])
+        && request.resource.data.buyer == request.auth.uid
+        && request.resource.data.seller is string
+        && request.resource.data.seller != request.auth.uid
+        && request.resource.data.status == 'sent'
+        && request.resource.data.qty is int && request.resource.data.qty >= 1 && request.resource.data.qty <= 50
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300;
+      // Only the cook moves an order along: accepted, declined, ready, done.
+      allow update: if signedIn()
+        && resource.data.seller == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt'])
+        && request.resource.data.status in ['accepted', 'declined', 'ready', 'done'];
+    }
+
+    // Saved recipes are private to each person.
+    match /data/users/{uid}/{docId} {
+      allow read, write: if isMe(uid);
+    }
+  }
+}
